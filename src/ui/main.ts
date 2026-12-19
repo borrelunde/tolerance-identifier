@@ -7,6 +7,33 @@ import {CalculatorController} from "./CalculatorController";
 import {StandardsReference} from "./StandardsReference";
 import {elementById} from "./elementById";
 
+/**
+ * Displays the page named in the URL fragment.
+ *
+ * An empty or unknown fragment opens the identifier.
+ */
+function showCurrentPage(): void {
+    const links = document.querySelectorAll<HTMLAnchorElement>("nav a");
+    const pages = document.querySelectorAll<HTMLElement>("main > section");
+    const requestedPage = window.location.hash.slice(1);
+    const pageExists = Array.from(pages).some(page => page.id === requestedPage);
+    const currentPage = pageExists ? requestedPage : "identifier";
+
+    pages.forEach(page => {
+        page.hidden = page.id !== currentPage;
+    });
+
+    links.forEach(link => {
+        if (link.hash === "#" + currentPage) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+    });
+
+    window.scrollTo(0, 0);
+}
+
 function setupThemeButton(): void {
     const button = elementById("theme");
     const icon = elementById<SVGUseElement>("theme-icon");
@@ -69,3 +96,6 @@ function setupExampleMenu(calculator: CalculatorController, defaultExample: Dime
 setupCalculator();
 new StandardsReference().render();
 setupThemeButton();
+
+window.addEventListener("hashchange", showCurrentPage);
+showCurrentPage();

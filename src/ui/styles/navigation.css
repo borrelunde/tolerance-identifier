@@ -3,12 +3,12 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
-.bar, main {
+.bar, nav, main {
     width: min(1080px, 92%);
     margin: auto;
 }
 
-.bar, header a {
+.bar, nav, header a {
     display: flex;
     align-items: center;
 }
@@ -59,6 +59,31 @@ header a {
     padding: 0;
 }
 
-h2 svg, summary svg {
+nav {
+    gap: 24px;
+}
+
+nav a {
+    position: relative;
+    padding: 12px 4px;
+}
+
+nav a[aria-current] {
+    font-weight: var(--weight-semibold);
+}
+
+nav a[aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 2px;
+    background: var(--active-tab);
+}
+
+nav svg, h2 svg, summary svg {
     color: var(--muted);
+}
+
+nav a:hover svg {
+    color: var(--text);
 }
