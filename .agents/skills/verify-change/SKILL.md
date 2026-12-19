@@ -18,6 +18,10 @@ examples and claims it touches.
 3. For a failure, capture the smallest useful reproduction. Distinguish
    a failed check from one you could not run. Fix only what the request
    covers.
+4. [Update the issue checklist](../../../docs/contributing/verification.md#update-the-issue-checklist)
+   as you verify each acceptance criterion. Read the issue back to
+   confirm the update. For read-only tasks, report discrepancies
+   without editing the issue.
 
 Report the tested revision, evidence for each outcome and any gaps.
 Identify reused results so a reviewer can check their source.

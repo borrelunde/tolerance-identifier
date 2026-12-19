@@ -14,6 +14,25 @@ edition. Test values on both sides of a boundary as well as the boundary
 itself. The [ISO 286 grade tests](../../tests/Iso286GradeBoundary.test.ts)
 show how to check widths at and just below 18 µm.
 
+## Update the issue checklist
+
+Update each linked issue as you verify its acceptance criteria. GitHub
+can close an issue with boxes still unticked.
+
+1. Match each criterion to a passing test, worked example or manual check
+   for the current change.
+2. Open the current issue on GitHub. Tick only the boxes for criteria
+   you have verified in full. If editing Markdown, change `- [ ]` to
+   `- [x]` and save. Preserve the wording, unrelated tasks and other edits.
+3. Reload the issue and confirm the intended boxes are ticked. If you
+   cannot save or confirm the update, report the affected items and the
+   evidence for each.
+
+Leave failed, partial and untested criteria unticked. For example, if a
+criterion requires a check on the published site, wait until you have
+verified it there. If a revision invalidates earlier evidence, rerun
+the affected checks and correct the checklist.
+
 ## Check the ISO tables and worked examples
 
 Run `npm test -- --runTestsByPath tests/Documentation.test.ts` from the

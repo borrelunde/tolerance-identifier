@@ -30,4 +30,7 @@ Link prerequisites and flag unresolved decisions. Update the description
 when the scope changes. Use comments to record findings, decisions and
 their rationale. Open separate issues for unrelated work.
 
+[Update the issue checklist](verification.md#update-the-issue-checklist)
+as each acceptance criterion passes verification.
+
 [Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

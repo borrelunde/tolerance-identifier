@@ -16,6 +16,8 @@ result depends on a table.
    as you go.
 3. [Create a branch](docs/contributing/branches.md) from `origin/master`.
 4. [Verify each behaviour](docs/contributing/verification.md) as you work.
+   [Tick the issue checkbox](docs/contributing/verification.md#update-the-issue-checklist)
+   as soon as you verify each acceptance criterion.
 5. [Make focused commits](docs/contributing/commits.md) using Conventional
    Commits.
 6. [Open a pull request](docs/contributing/pull-requests.md) with evidence
