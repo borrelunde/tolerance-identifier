@@ -38,3 +38,5 @@ and examples against the branch.
 
 Record notable user-visible changes under Unreleased in the
 [changelog](../../CHANGELOG.md#unreleased).
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

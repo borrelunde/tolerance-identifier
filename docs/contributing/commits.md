@@ -47,3 +47,5 @@ git status --short
 git diff --cached
 git diff --cached --check
 ```
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)
