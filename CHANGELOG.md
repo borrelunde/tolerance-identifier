@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reference tables for ISO 2768 deviations and ISO 286 tolerance widths.
 - In-memory history for the last 20 submissions, with restore and clear controls.
 - Measurements expose the minimum and maximum permitted sizes.
-- Identified standards report their edition, designation and classification.
+- Identified standards report their full reference, designation and classification.
 
 ### Changed
 
@@ -31,7 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   argument order. The inner tolerance must fit within the outer tolerance.
 - **Breaking change** for custom implementations of `ToleranceStandard`.
   Replace empty marker objects with a readonly `reference` string for the
-  edition and two methods, `getDesignation()` and `getClassification()`,
+  full standard reference and two methods, `getDesignation()` and `getClassification()`,
   that return strings. For example, ISO 2768-1:1989 class m returns
   `ISO 2768-m` and `Medium`, respectively.
 
