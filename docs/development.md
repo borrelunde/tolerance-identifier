@@ -114,8 +114,56 @@ and the matching rules.
 - [tests/](../tests/) covers the domain rules. [tests/ui/](../tests/ui/)
   covers input validation, result formatting and controller behaviour.
 
-Follow the [documentation guide](documentation-guide.md) when naming and
-documenting new code.
+## Apply the coding standard
+
+Use the [coding standard](coding-standard.md) for design and refactoring.
+These conventions apply to the calculator.
+
+**TypeScript.** Use named exports and relative imports without the
+extension. Match the filename to the main class or function, as in
+`Dimension.ts` and `setIcon.ts`. Indent with four spaces and end
+statements with semicolons. Follow nearby code for quote style.
+Use the [glossary](../GLOSSARY.md) for names and the
+[documentation guide](documentation-guide.md#decide-what-needs-a-comment)
+for comments.
+
+**Measurements.** Keep domain values independent of the browser. Use
+named factories such as `ToleranceWidth.fromMicrometres` to convert
+inputs to millimetres. Keep form validation separate from domain rules.
+For example, [DeviationTolerance](../src/DeviationTolerance.ts) allows
+equal deviations while the form requires a positive width.
+
+**Matching.** Use [DimensionRange](../src/DimensionRange.ts) to express
+which endpoints a table row includes. Keep each standard's rules in its
+identifier. Preserve the [matching order](decisions/matching-order.md)
+and [grade comparison](decisions/grade-rounding.md) during refactoring.
+[Verify a worked example](documentation-guide.md#verify-a-worked-example)
+when changing a calculation.
+
+**Browser behaviour.** Pass the controller only the view methods it
+needs. The [controller tests](../tests/ui/CalculatorController.test.ts)
+show how to check the result without a browser. Preserve the original
+measurement for [history](decisions/history-lifetime.md) and keep
+display rounding out of the lookup.
+
+### Choose a unit test example
+
+Use the [unit testing conventions](coding-standard.md#write-focused-unit-tests)
+when adding a case. Follow the
+[chained identifier suite](../tests/ChainedToleranceStandardIdentifier.test.ts)
+for naming and structure. It groups shared conditions under `When` and
+`And`, starts each test with `Should` and checks the result and each
+interaction in separate tests.
+
+- [DimensionRange](../tests/DimensionRange.test.ts) groups cases by
+  factory and checks both endpoints.
+- [ISO 286 boundary suite](../tests/Iso286GradeBoundary.test.ts) uses a local
+  helper to keep signed deviations visible in each regression test.
+- [Tolerance coverage](../tests/ToleranceCoverageChecker.test.ts) uses
+  named rows in `test.each` to distinguish upper and lower limits.
+- [Calculator controller](../tests/ui/CalculatorController.test.ts)
+  combines a real identifier with mock views and checks that restoring
+  a calculation leaves history unchanged.
 
 ## Design and licenses
 

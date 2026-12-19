@@ -9,6 +9,8 @@ When asked to follow the project workflow, use
 [contribute](.agents/skills/contribute/SKILL.md).
 
 - For contributions, follow the relevant step in [Contributing](CONTRIBUTING.md).
+- For new code and refactoring, follow the [coding standard](docs/coding-standard.md)
+  and [calculator conventions](docs/development.md#apply-the-coding-standard).
 - For setup, tests and deployment, see the [development guide](docs/development.md).
 - For project terms, use the [glossary](GLOSSARY.md).
 - For code comments and examples, see the [documentation guide](docs/documentation-guide.md).

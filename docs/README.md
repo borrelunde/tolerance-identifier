@@ -9,7 +9,8 @@
 
 ## Work on the project
 
-- [Development](development.md) covers setup, builds and deployment.
+- [Development](development.md) covers setup, builds, deployment and [calculator conventions](development.md#apply-the-coding-standard).
+- [Coding standard](coding-standard.md) covers design principles, readable code and safe refactoring.
 - [Jest](getting-started-with-jest.md) shows how to run a suite and add a regression test.
 - [Vite](getting-started-with-vite.md) explains the development server and production asset paths.
 - [Contributing](../CONTRIBUTING.md#workflow) takes you from an issue through review and merge.
