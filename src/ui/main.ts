@@ -7,7 +7,7 @@ import {ToleranceStandardIdentifierFactory} from "../ToleranceStandardIdentifier
 import {CalculatorController} from "./CalculatorController";
 import {StandardsReference} from "./StandardsReference";
 import {elementById} from "./elementById";
-import {setIcon} from "./setIcon";
+import {setupThemeButton} from "./setupThemeButton";
 
 /**
  * Displays the page named in the URL fragment.
@@ -34,17 +34,6 @@ function showCurrentPage(): void {
     });
 
     window.scrollTo(0, 0);
-}
-
-function setupThemeButton(): void {
-    const button = elementById("theme");
-
-    button.onclick = () => {
-        const darkMode = document.documentElement.classList.toggle("dark");
-
-        button.setAttribute("aria-pressed", String(darkMode));
-        setIcon("theme-icon", darkMode ? "sun" : "moon");
-    };
 }
 
 function setupCalculator(): void {

@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The calculator follows your system theme until you choose light or dark
+  mode. Your browser remembers that choice across visits.
 - The calculator now recenters asymmetric measurements before checking
   both ISO tables. The result shows which nominal dimension it used.
   For example, 30 mm with deviations of +0.4 mm and 0 mm becomes
