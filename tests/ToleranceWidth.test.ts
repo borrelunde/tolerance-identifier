@@ -2,65 +2,34 @@ import {ToleranceWidth} from "../src/ToleranceWidth";
 
 describe('ToleranceWidth', () => {
 
-    describe('When constructing with factory method from millimetres', () => {
+    describe('When constructing a tolerance width from millimetres', () => {
 
-        test('Should create ToleranceWidth with correct positive width', () => {
-            const toleranceWidth: ToleranceWidth = ToleranceWidth.fromMillimetres(0.5);
-            expect(toleranceWidth.getWidthInMillimetres()).toBe(0.5);
+        test.each([0, 0.5])('Should preserve %s mm', millimetres => {
+            const width = ToleranceWidth.fromMillimetres(millimetres);
+            expect(width.getWidthInMillimetres()).toBe(millimetres);
         });
 
-        test('Should create ToleranceWidth with zero width', () => {
-            const toleranceWidth: ToleranceWidth = ToleranceWidth.fromMillimetres(0);
-            expect(toleranceWidth.getWidthInMillimetres()).toBe(0);
-        });
+        const invalidWidths = [-0.5, Infinity, -Infinity, NaN];
 
-        test('Should throw range-error for negative width', () => {
-            expect(() => {
-                ToleranceWidth.fromMillimetres(-0.5);
-            }).toThrow(RangeError);
-        });
-
-        test('Should throw range-error for infinite width', () => {
-            expect(() => {
-                ToleranceWidth.fromMillimetres(Infinity);
-            }).toThrow(RangeError);
-        })
-
-        test('Should throw range-error for NaN width', () => {
-            expect(() => {
-                ToleranceWidth.fromMillimetres(NaN);
-            }).toThrow(RangeError);
+        test.each(invalidWidths)('Should reject %s mm', millimetres => {
+            expect(() => ToleranceWidth.fromMillimetres(millimetres)).toThrow(RangeError);
         });
     });
 
-    describe('When constructing with factory method from micrometres', () => {
+    describe('When constructing a tolerance width from micrometres', () => {
 
-        test('Should create ToleranceWidth with correct positive width', () => {
-            const toleranceWidth: ToleranceWidth = ToleranceWidth.fromMicrometres(500);
-            expect(toleranceWidth.getWidthInMillimetres()).toBe(0.5);
+        test.each([
+            {micrometres: 0, millimetres: 0},
+            {micrometres: 500, millimetres: 0.5}
+        ])('Should convert $micrometres µm to $millimetres mm', ({micrometres, millimetres}) => {
+            const width = ToleranceWidth.fromMicrometres(micrometres);
+            expect(width.getWidthInMillimetres()).toBe(millimetres);
         });
 
-        test('Should create ToleranceWidth with zero width', () => {
-            const toleranceWidth: ToleranceWidth = ToleranceWidth.fromMicrometres(0);
-            expect(toleranceWidth.getWidthInMillimetres()).toBe(0);
-        });
+        const invalidWidths = [-500, Infinity, -Infinity, NaN];
 
-        test('Should throw range-error for negative width', () => {
-            expect(() => {
-                ToleranceWidth.fromMicrometres(-500);
-            }).toThrow(RangeError);
+        test.each(invalidWidths)('Should reject %s µm', micrometres => {
+            expect(() => ToleranceWidth.fromMicrometres(micrometres)).toThrow(RangeError);
         });
-
-        test('Should throw range-error for infinite width', () => {
-            expect(() => {
-                ToleranceWidth.fromMillimetres(Infinity);
-            }).toThrow(RangeError);
-        })
-
-        test('Should throw range-error for NaN width', () => {
-            expect(() => {
-                ToleranceWidth.fromMillimetres(NaN);
-            }).toThrow(RangeError);
-        });
-    })
+    });
 });

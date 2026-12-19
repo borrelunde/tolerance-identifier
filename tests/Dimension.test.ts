@@ -2,108 +2,53 @@ import {Dimension} from "../src/Dimension";
 
 describe('Dimension', () => {
 
-    test('Should construct from and return zero millimetres', () => {
-        const dimension: Dimension = Dimension.fromMillimetres(0.0);
-        expect(dimension.getMillimetres()).toBe(0.0);
+    test.each([0, 1, 1.5, -1, -1.5])('Should preserve %s mm', millimetres => {
+        const dimension = Dimension.fromMillimetres(millimetres);
+        expect(dimension.getMillimetres()).toBe(millimetres);
     });
 
-    test('Should construct from and return positive millimetres', () => {
-        const dimension: Dimension = Dimension.fromMillimetres(1.0);
-        expect(dimension.getMillimetres()).toBe(1.0);
-    });
+    describe('When comparing dimensions with 2 mm', () => {
 
-    test('Should construct from and return positive decimal millimetres', () => {
-        const dimension: Dimension = Dimension.fromMillimetres(1.5);
-        expect(dimension.getMillimetres()).toBe(1.5);
-    });
+        const reference = Dimension.fromMillimetres(2);
 
-    test('Should construct from and return negative millimetres', () => {
-        const dimension: Dimension = Dimension.fromMillimetres(-1.0);
-        expect(dimension.getMillimetres()).toBe(-1.0);
-    });
+        test.each([
+            {millimetres: 1, expected: false},
+            {millimetres: 2, expected: false},
+            {millimetres: 3, expected: true}
+        ])('Should return $expected when checking whether $millimetres mm is greater than 2 mm',
+            ({millimetres, expected}) => {
+                const dimension = Dimension.fromMillimetres(millimetres);
+                expect(dimension.greaterThan(reference)).toBe(expected);
+            });
 
-    test('Should construct from and return negative decimal millimetres', () => {
-        const dimension: Dimension = Dimension.fromMillimetres(-1.5);
-        expect(dimension.getMillimetres()).toBe(-1.5);
-    });
+        test.each([
+            {millimetres: 1, expected: false},
+            {millimetres: 2, expected: true},
+            {millimetres: 3, expected: true}
+        ])('Should return $expected when checking whether $millimetres mm is greater than or equal to 2 mm',
+            ({millimetres, expected}) => {
+                const dimension = Dimension.fromMillimetres(millimetres);
+                expect(dimension.greaterThanOrEqual(reference)).toBe(expected);
+            });
 
-    describe('Greater-than comparison', () => {
-        test('Should return false for a dimension equal to another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
+        test.each([
+            {millimetres: 1, expected: true},
+            {millimetres: 2, expected: false},
+            {millimetres: 3, expected: false}
+        ])('Should return $expected when checking whether $millimetres mm is less than 2 mm',
+            ({millimetres, expected}) => {
+                const dimension = Dimension.fromMillimetres(millimetres);
+                expect(dimension.lessThan(reference)).toBe(expected);
+            });
 
-        test('Should return false for a dimension less than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(2.0);
-            expect(dimension1.lessThan(dimension2)).toBe(true);
-        });
-
-        test('Should return true for a dimension greater than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(2.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-    });
-
-    describe('Greater-than-or-equal comparison', () => {
-        test('Should return true for a dimension equal to another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-
-        test('Should return false for a dimension less than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(2.0);
-            expect(dimension1.lessThan(dimension2)).toBe(true);
-        });
-
-        test('Should return true for a dimension greater than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(2.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-    });
-
-    describe('Less-than comparison', () => {
-        test('Should return false for a dimension equal to another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-
-        test('Should return true for a dimension less than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(2.0);
-            expect(dimension1.lessThan(dimension2)).toBe(true);
-        });
-
-        test('Should return false for a dimension greater than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(2.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-    });
-
-    describe('Less-than-or-equal comparison', () => {
-        test('Should return true for a dimension equal to another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
-
-        test('Should return true for a dimension less than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(1.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(2.0);
-            expect(dimension1.lessThan(dimension2)).toBe(true);
-        });
-
-        test('Should return false for a dimension greater than another', () => {
-            const dimension1: Dimension = Dimension.fromMillimetres(2.0);
-            const dimension2: Dimension = Dimension.fromMillimetres(1.0);
-            expect(dimension1.lessThan(dimension2)).toBe(false);
-        });
+        test.each([
+            {millimetres: 1, expected: true},
+            {millimetres: 2, expected: true},
+            {millimetres: 3, expected: false}
+        ])('Should return $expected when checking whether $millimetres mm is less than or equal to 2 mm',
+            ({millimetres, expected}) => {
+                const dimension = Dimension.fromMillimetres(millimetres);
+                expect(dimension.lessThanOrEqual(reference)).toBe(expected);
+            });
     });
 });
