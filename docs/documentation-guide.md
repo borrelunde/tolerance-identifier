@@ -1,8 +1,51 @@
 # Documentation guide
 
-Write for the next person who needs to use or change the code. A reader
-should be able to tell what a method does from the first sentence of its
-comment. A second paragraph can explain why a detail matters.
+Start with the task the reader came to finish. For code, go straight to
+[deciding what needs a comment](#decide-what-needs-a-comment).
+
+## Put the answer where readers look
+
+Name the reader and the decision they face. A calculator user needs to
+know why a measurement has no match. A contributor needs to know which
+test demonstrates that result. Use the [guide index](README.md) to find
+the right page. Keep one explanation of a rule and link to its heading
+from other pages. Use the [glossary](../GLOSSARY.md) for shared terms.
+
+## Write a procedure readers can check
+
+State the prerequisites and starting location. Give one action per step
+and tell readers what to expect. For example, to check an ISO 286 boundary
+after [setup](development.md#run-the-website), start in the project root.
+
+1. Run `npm test -- --runTestsByPath tests/Iso286GradeBoundary.test.ts`.
+2. Check that Jest reports four passing tests, including the case just
+   below the IT7 threshold.
+
+Check the script name and arguments against [package.json](../package.json).
+Compare the order and environment with the [workflow](../.github/workflows/ci-cd.yml).
+Run the command from the stated directory. Make clear when CI runs a
+broader check, such as the full test suite.
+
+## Verify a worked example
+
+Give the input, units and expected result. Keep signs on deviations and
+distinguish a magnitude from a width. Cite the standard and edition.
+Check the row endpoints, unavailable entries and any unit conversion.
+Then try the example in the calculator and compare the limits and match.
+
+For [25 ±0.2 mm](using-the-identifier.md#choose-the-input-mode),
+[ISO 2768-1:1989](iso-2768-1-1989.md#linear-dimensions) gives class m
+a deviation of ±0.2 mm over 6 mm up to 30 mm. That row includes 30 mm
+and excludes 6 mm. The calculator chooses the widest class that fits.
+For asymmetric inputs, check which row the midpoint selects.
+
+## Keep instructions and images current
+
+When a command, label or result changes, follow the procedure from the
+beginning. Check incoming links after moving a page or renaming a heading.
+Replace a screenshot if it shows an obsolete step or result. Write
+alternative text that conveys the relevant action or result and update
+it with the image.
 
 ## Decide what needs a comment
 
