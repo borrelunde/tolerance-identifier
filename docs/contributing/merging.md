@@ -25,3 +25,5 @@ instructions.
   separately.
 - Check the [deployment](../development.md#deploy-to-github-pages) in
   **Actions**. Verify any visible change on the published site.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

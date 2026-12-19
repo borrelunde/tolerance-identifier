@@ -25,3 +25,5 @@ submit it first.
 - Explain local choices [beside the code](../documentation-guide.md#keep-explanations-close-to-the-code).
 - Record lasting [architectural decisions](../decisions/README.md) when
   future contributors will need to understand the trade-offs.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

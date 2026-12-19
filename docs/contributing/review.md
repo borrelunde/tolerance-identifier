@@ -26,3 +26,5 @@ from optional improvements. Track unrelated work separately.
 As the author, respond to each concern. Explain the reasoning behind
 decisions and resolve discussions once addressed. Review the updated
 diff and rerun affected checks after revisions or changes to `master`.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

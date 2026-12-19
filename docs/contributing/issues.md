@@ -29,3 +29,5 @@ the issue. For example, a guide update is a **Task** with the
 Link prerequisites and flag unresolved decisions. Update the description
 when the scope changes. Use comments to record findings, decisions and
 their rationale. Open separate issues for unrelated work.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

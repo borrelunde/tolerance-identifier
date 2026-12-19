@@ -15,10 +15,11 @@ The result includes the minimum size, maximum size and tolerance width.
 
 ## Documentation
 
-- [Using the identifier and interpreting results](docs/using-the-identifier.md)
-- [Glossary of tolerance and calculator terms](GLOSSARY.md)
-- [Running and developing the project](docs/development.md)
-- [Writing documentation](docs/documentation-guide.md)
+- [Using the identifier](docs/using-the-identifier.md) explains how to enter a measurement and interpret a match.
+- [Glossary](GLOSSARY.md) distinguishes terms such as magnitude and width.
+- [Development guide](docs/development.md) shows how to run, test and build the site.
+- [Documentation guide](docs/documentation-guide.md) explains how to write comments and examples.
+- [Guide index](docs/README.md) points to the ISO tables, design decisions and release history.
 
 ## Contributing
 

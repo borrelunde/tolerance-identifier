@@ -39,3 +39,5 @@ merging will resolve that issue.
 Open a draft for early feedback. Mark it ready when the work is complete.
 Keep the description current and [address feedback](review.md#address-feedback)
 as the pull request evolves.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

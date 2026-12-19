@@ -31,3 +31,5 @@ the remote branch if GitHub left it in place.
 Git may refuse a local deletion after a squash because the original
 commits have different IDs. Check for unmerged work before forcing
 deletion. Make the same check before removing an abandoned branch.
+
+[Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

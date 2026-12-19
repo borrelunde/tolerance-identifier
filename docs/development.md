@@ -22,6 +22,10 @@ the browser.
 | `npm run verify-build` | Check the entry page, local asset paths and both license notices in the latest build. |
 | `npm run preview` | Serve the most recent production build locally. |
 
+See the [Jest guide](getting-started-with-jest.md) to run one suite or
+add a test. The [Vite guide](getting-started-with-vite.md) explains how
+the development server and production preview differ.
+
 ## Check the production build
 
 Run these commands in order. The [build checks](../scripts/verify-build.mjs)
