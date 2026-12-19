@@ -41,12 +41,19 @@ export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdent
                 continue;
             }
 
-            const toleranceWidth: ToleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
-            if (toleranceWidth.getWidthInMillimetres() >= requiredWidth.getWidthInMillimetres()) {
+            if (this.isToleranceWideEnoughForGrade(tolerance, requiredWidth)) {
                 return Iso286ToleranceStandard.fromToleranceGrade(grade);
             }
         }
 
         return null;
+    }
+
+    private isToleranceWideEnoughForGrade(tolerance: Tolerance, requiredWidth: ToleranceWidth): boolean {
+        const toleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
+        const actualWidthInMillimetres = toleranceWidth.getWidthInMillimetres();
+        const requiredWidthInMillimetres = requiredWidth.getWidthInMillimetres();
+
+        return actualWidthInMillimetres >= requiredWidthInMillimetres;
     }
 }
