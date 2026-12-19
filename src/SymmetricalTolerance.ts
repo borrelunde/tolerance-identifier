@@ -9,24 +9,22 @@ export class SymmetricalTolerance implements Tolerance {
     /**
      * Private constructor to enforce the use of the factory method.
      *
-     * @param mm the symmetrical tolerance in millimetres.
+     * @param mm the tolerance magnitude in millimetres.
      */
     private constructor(private readonly mm: number) {
         // The field is assigned via a parameter property.
     }
 
     /**
-     * Static factory method for constructing a symmetrical tolerance from
-     * millimetres.
+     * Creates a symmetric tolerance from the magnitude of one deviation.
      *
-     * @param mm the symmetrical upper and lower tolerance in millimetres.
+     * @param mm the tolerance magnitude in millimetres. The sign is ignored.
      * @throws Error if mm is not a finite number, for example, NaN or Infinity.
      */
     static fromMillimetres(mm: number): SymmetricalTolerance {
         if (!Number.isFinite(mm)) {
             throw new Error("Tolerance must be a finite number.");
         }
-        // Using absolute to ensure the tolerance is always positive.
         return new SymmetricalTolerance(Math.abs(mm));
     }
 
