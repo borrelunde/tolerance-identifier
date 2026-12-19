@@ -149,12 +149,16 @@ display rounding out of the lookup.
 ### Choose a unit test example
 
 Use the [unit testing conventions](coding-standard.md#write-focused-unit-tests)
-when adding a case. Follow the
-[chained identifier suite](../tests/ChainedToleranceStandardIdentifier.test.ts)
-for naming and structure. It groups shared conditions under `When` and
-`And`, starts each test with `Should` and checks the result and each
-interaction in separate tests.
+when adding a case. Choose an example that fits the behaviour you want
+to describe.
 
+- [Chained identifier](../tests/ChainedToleranceStandardIdentifier.test.ts)
+  groups shared conditions under `When` and `And`. It uses `Should` and
+  `Should not` to describe the result and each interaction separately.
+- [Chained ISO 2768 and ISO 286 identifier](../tests/ChainedIso2768AndIso286ToleranceStandardIdentifier.test.ts)
+  gives the nominal dimension of 12 mm in the group name. A name such as
+  `Matches ISO 2768-m for ±0.2 mm` then gives the result and the input.
+  The opening comment names the factory that builds the chain.
 - [DimensionRange](../tests/DimensionRange.test.ts) groups cases by
   factory and checks both endpoints.
 - [ISO 286 boundary suite](../tests/Iso286GradeBoundary.test.ts) uses a local
@@ -164,6 +168,18 @@ interaction in separate tests.
 - [Calculator controller](../tests/ui/CalculatorController.test.ts)
   combines a real identifier with mock views and checks that restoring
   a calculation leaves history unchanged.
+
+The chained ISO suite also shows
+[when to explain a test](coding-standard.md#explain-the-reasoning-behind-a-test).
+The test uses 0 mm because it falls outside the nominal size ranges of
+both [ISO 2768-1:1989](iso-2768-1-1989.md#linear-dimensions) and
+[ISO 286-1:2010](iso-286-1-2010.md#international-tolerance-grades).
+A short comment records each limit beside the test.
+
+```typescript
+// ISO 2768 lower nominal size limit is 0.5 mm.
+// ISO 286 lower nominal size limit is above 0 mm.
+```
 
 ## Design and licenses
 

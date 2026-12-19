@@ -266,8 +266,9 @@ what the method compares.
   suffix, as in `Weight.test.ts`. For behaviour spanning several
   modules, name the scenario, as in `CarrierSelection.test.ts`.
 - **Test names** describe the expected behaviour. Use `When` and
-  `And` for shared conditions and `Should` for outcomes.
-  See [Organise and name cases](#organise-and-name-cases).
+  `And` for shared conditions. State the outcome in the present tense
+  or use `Should` followed by a verb. See
+  [Organise and name cases](#organise-and-name-cases).
 
 ## Write code for human readers
 
@@ -362,6 +363,10 @@ work the object does. Let this feedback shape the design.
 
 ## Write focused unit tests
 
+A good test reads as an example of the behaviour it specifies. A reader
+should understand the conditions, the expected outcome and, when needed,
+why that outcome is correct.
+
 Exercise one observable behaviour through a public interface. A unit
 can include several objects working together. A change to a private
 helper should leave the tests intact if the behaviour stays the same.
@@ -374,14 +379,31 @@ The examples use Jest. Use the equivalent features of your test runner.
 - **Context.** When several tests share a condition, group them in a
   `describe` starting with `When`. Use `And` for a further condition
   within that group. Keep setup at the narrowest level that shares it.
-- **Expected behaviour.** Start test names with `Should` followed by a
-  verb and the expected outcome. Use `Should not` for an action that
-  must never happen. Add `when` and the condition if the surrounding
-  groups leave it unclear. Include units where they distinguish cases.
+- **Expected behaviour.** A present-tense verb describes an observable
+  result, as in `Accepts a parcel weighing exactly 800 g`. Use `Should`
+  to express a rule or expectation, as in `Should ask the first provider
+  for a quote`. Use `Should not` for an action that must never happen.
+- **Distinguishing details.** Let the surrounding groups supply shared
+  context. Include the input and units that distinguish each case.
+  Keep the phrasing consistent across closely related cases.
 - **Review.** Read the suite and case names together as a failure report.
   Check that the body calls the operation named in the title. When copying
   a test for a different unit, check the factory, input and expectation.
   A passing test can still exercise the wrong conversion.
+
+### Explain the reasoning behind a test
+
+Add a comment when the name and setup leave a reader wondering why the
+test exists or why the result is correct. Explain which business rule
+or reference table determines the outcome, why a boundary value matters
+or which regression the example guards against. Explain any unusual
+setup that makes the case possible. A suite-level comment
+can explain how several objects work together to provide the behaviour
+under test.
+
+Place the comment immediately above the smallest group or individual
+test it explains. Omit comments that repeat the title, narrate the code
+or describe an old implementation.
 
 ### Arrange, act and assert
 
@@ -454,9 +476,13 @@ Use individual tests for cases that explain different rules. For example,
 preserving the original weight during addition and accepting a parcel
 at the exact limit deserve separate tests.
 
-Use `test.each` when only the data varies. Include the distinguishing
-input in each test name. This example shares the fixed limit and names
-the fields in each row.
+Prefer `test.each` when cases exercise the same behaviour and only the
+inputs and expected results vary. Keep a worked example or regression
+in its own test when that makes the rule easier to follow. In either
+form, make it easy to connect each input to its expected result and
+identify a failing case by name.
+
+This example shares the fixed limit and names the fields in each row.
 
 ```typescript
 describe('Weight', () => {
