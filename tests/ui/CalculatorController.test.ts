@@ -1,0 +1,32 @@
+import {ToleranceStandardIdentifierFactory} from "../../src/ToleranceStandardIdentifierFactory";
+import {CalculatorController} from "../../src/ui/CalculatorController";
+import {DimensionInputParser} from "../../src/ui/DimensionInputParser";
+
+describe('CalculatorController', () => {
+
+    const identifier = ToleranceStandardIdentifierFactory.createChainedIso2768AndIso286Identifier();
+    const measurement = DimensionInputParser.parseSymmetrical("25", "0.2");
+
+    const form = {show: jest.fn()};
+    const panel = {show: jest.fn(), scrollIntoView: jest.fn()};
+    const calculator = new CalculatorController(identifier, form, panel);
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+    });
+
+    test('An example fills the form and shows a result', () => {
+        calculator.preview(measurement);
+
+        expect(form.show).toHaveBeenCalledWith(measurement);
+        expect(panel.show).toHaveBeenCalledWith(expect.objectContaining({standardName: "ISO 2768-m"}));
+    });
+
+    test('Submitting displays the result and scrolls it into view', () => {
+        calculator.submit(measurement);
+
+        expect(panel.show).toHaveBeenCalledWith(expect.objectContaining({standardName: "ISO 2768-m"}));
+        expect(panel.scrollIntoView).toHaveBeenCalledTimes(1);
+        expect(form.show).not.toHaveBeenCalled();
+    });
+});
