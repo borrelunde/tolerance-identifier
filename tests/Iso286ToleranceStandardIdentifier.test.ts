@@ -690,7 +690,7 @@ describe('ISO 286-1 Tolerance Standard Identifier', () => {
                     expect(result).toStrictEqual(Iso286ToleranceStandard.fromToleranceGrade(toleranceGrade));
                 });
 
-                test(`Should not identify ${toleranceGrade} for tolerance width less than tolerance grade`, () => {
+                test(`Reject ${toleranceGrade} below its required width`, () => {
                     const belowTolerance: Tolerance = DeviationTolerance.fromUpperAndLowerBoundsInMillimetres(toleranceWidth.getWidthInMillimetres() - 0.001, 0);
                     const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(floorDimension, belowTolerance);
                     const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -698,7 +698,7 @@ describe('ISO 286-1 Tolerance Standard Identifier', () => {
                 });
 
                 if (isNotLastToleranceGrade) {
-                    test(`Should not identify ${toleranceGrade} for tolerance width greater than ${toleranceGrade}`, () => {
+                    test(`Reject ${toleranceGrade} when the width reaches the ${nextToleranceGradeAndWidth.grade} threshold`, () => {
                         const aboveTolerance: Tolerance = DeviationTolerance.fromUpperAndLowerBoundsInMillimetres(
                             nextToleranceGradeAndWidth.width.getWidthInMillimetres(), 0);
                         const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(floorDimension, aboveTolerance);
