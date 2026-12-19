@@ -1,9 +1,14 @@
+import {Iso2768ToleranceStandard} from "../src/Iso2768ToleranceStandard";
+import {Iso286ToleranceStandard} from "../src/Iso286ToleranceStandard";
 import {ChainedToleranceStandardIdentifier} from "../src/ChainedToleranceStandardIdentifier";
 import {DimensionWithTolerance} from "../src/DimensionWithTolerance";
 import {ToleranceStandardIdentifier} from "../src/ToleranceStandardIdentifier";
 import {ToleranceStandard} from "../src/ToleranceStandard";
 
 describe("ChainedToleranceStandardIdentifier", () => {
+
+    const medium = Iso2768ToleranceStandard.fromToleranceClass('m');
+    const gradeSeven = Iso286ToleranceStandard.fromToleranceGrade('IT7');
 
     test('Should not identify tolerance standard when no identifiers are provided', () => {
         const identifier: ToleranceStandardIdentifier = ChainedToleranceStandardIdentifier.fromIdentifiers();
@@ -30,11 +35,11 @@ describe("ChainedToleranceStandardIdentifier", () => {
 
         test('Should identify tolerance standard when identifier returns tolerance standard', () => {
             const mockIdentifier: ToleranceStandardIdentifier = {
-                identifyToleranceStandard: jest.fn().mockReturnValue({name: 'ISO 2768'})
+                identifyToleranceStandard: jest.fn().mockReturnValue(medium)
             };
             const identifier: ToleranceStandardIdentifier = ChainedToleranceStandardIdentifier.fromIdentifiers([mockIdentifier]);
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard({} as DimensionWithTolerance);
-            expect(result).toStrictEqual({name: 'ISO 2768'});
+            expect(result).toStrictEqual(medium);
         });
     });
 
@@ -70,10 +75,10 @@ describe("ChainedToleranceStandardIdentifier", () => {
                 identifyToleranceStandard: jest.fn().mockReturnValue(null)
             };
             const mockIdentifierIso2768: ToleranceStandardIdentifier = {
-                identifyToleranceStandard: jest.fn().mockReturnValue({name: 'ISO 2768'})
+                identifyToleranceStandard: jest.fn().mockReturnValue(medium)
             };
             const mockIdentifierIso286: ToleranceStandardIdentifier = {
-                identifyToleranceStandard: jest.fn().mockReturnValue({name: 'ISO 286'})
+                identifyToleranceStandard: jest.fn().mockReturnValue(gradeSeven)
             };
             const identifier: ToleranceStandardIdentifier = ChainedToleranceStandardIdentifier.fromIdentifiers([
                 mockIdentifierNull, mockIdentifierIso2768, mockIdentifierIso286
@@ -85,7 +90,7 @@ describe("ChainedToleranceStandardIdentifier", () => {
 
             test('Should return first non-null tolerance standard', () => {
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard({} as DimensionWithTolerance);
-                expect(result).toStrictEqual({name: 'ISO 2768'});
+                expect(result).toStrictEqual(medium);
             });
 
             test('Should call prior identifiers before identifying tolerance standard', () => {

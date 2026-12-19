@@ -14,6 +14,8 @@ export type Iso2768ToleranceClass = 'f' | 'm' | 'c' | 'v';
  */
 export class Iso2768ToleranceStandard implements ToleranceStandard {
 
+    readonly reference = "ISO 2768-1:1989";
+
     /**
      * Private constructor to enforce the use of the static factory method.
      *
@@ -35,5 +37,20 @@ export class Iso2768ToleranceStandard implements ToleranceStandard {
 
     getToleranceClass(): Iso2768ToleranceClass {
         return this.toleranceClass;
+    }
+
+    getDesignation(): string {
+        return "ISO 2768-" + this.toleranceClass;
+    }
+
+    getClassification(): string {
+        const classNames: Record<Iso2768ToleranceClass, string> = {
+            f: "Fine",
+            m: "Medium",
+            c: "Coarse",
+            v: "Very coarse"
+        };
+
+        return classNames[this.toleranceClass];
     }
 }
