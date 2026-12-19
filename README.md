@@ -21,6 +21,11 @@ The result includes the minimum size, maximum size and tolerance width.
 - [Contributing changes](CONTRIBUTING.md)
 - [Writing documentation](docs/documentation-guide.md)
 
+## Contributing
+
+The [contributing guidelines](CONTRIBUTING.md) explain how to report a
+bug, suggest a feature or submit a pull request.
+
 ## License
 
 [MIT](LICENSE)
