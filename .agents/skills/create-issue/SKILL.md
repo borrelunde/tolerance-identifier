@@ -3,9 +3,12 @@ name: create-issue
 description: Draft or open a GitHub issue for a bug, feature or task.
 ---
 
-Read [Issues](../../../docs/contributing/issues.md). Search open and
-closed issues before drafting. If one already covers the request, link
-it and explain what the new information adds.
+When planning a contribution, use the [issue guide](../../../docs/contributing/issues.md)
+to decide whether a small correction can go straight to a PR. Honour an
+explicit request to draft or open an issue.
+
+Search open and closed issues. If one covers the request, link it and
+explain what the new information adds.
 
 1. Check the report against the relevant code, tests or guides. Separate
    what you observed from what the reporter expects.
