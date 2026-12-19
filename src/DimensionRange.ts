@@ -17,6 +17,7 @@ export class DimensionRange {
     private constructor(private readonly lower: Dimension,
                         private readonly upper: Dimension,
                         private readonly strategy: ContainmentStrategy) {
+        // The fields are assigned via parameter properties.
     }
 
     /**
