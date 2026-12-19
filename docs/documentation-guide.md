@@ -48,6 +48,22 @@ comment could read as follows.
  */
 ```
 
+In [`Iso286ToleranceStandardIdentifier`](../src/Iso286ToleranceStandardIdentifier.ts),
+the first sentence tells the caller which grade wins. The next paragraph
+explains how the dimension and tolerance affect the choice.
+
+```typescript
+/**
+ * Finds the widest ISO 286 grade that fits the tolerance width.
+ *
+ * The nominal dimension selects the row in the table. Only the width
+ * of the tolerance zone affects the choice of grade within that row.
+ *
+ * @param dimensionWithTolerance the nominal dimension and its tolerance.
+ * @returns the matching grade from IT6 to IT10, or null if none fits.
+ */
+```
+
 ## Describe inputs and outcomes
 
 Leave a blank comment line before the tags. Use the types in the TypeScript
