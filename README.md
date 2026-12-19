@@ -18,7 +18,6 @@ The result includes the minimum size, maximum size and tolerance width.
 - [Using the identifier and interpreting results](docs/using-the-identifier.md)
 - [Glossary of tolerance and calculator terms](GLOSSARY.md)
 - [Running and developing the project](docs/development.md)
-- [Contributing changes](CONTRIBUTING.md)
 - [Writing documentation](docs/documentation-guide.md)
 
 ## Contributing
