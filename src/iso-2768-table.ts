@@ -4,11 +4,8 @@ import {SymmetricalTolerance} from "./SymmetricalTolerance";
 import {Dimension} from "./Dimension";
 
 /**
- * In ISO 2768-1:1989, the tolerances for linear dimensions are defined in ranges.
- * Each range has a nominal size (dimension range) and associated tolerances for
- * the classes.
- *
- * This is the representation of a range.
+ * A nominal dimension selects one row of ISO 2768-1:1989. Each row gives the
+ * permissible deviations for each available class in a nominal size range.
  */
 export interface Iso2768DimensionRangeAndTolerances {
     nominalSizeRange: DimensionRange;
