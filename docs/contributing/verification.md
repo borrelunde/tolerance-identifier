@@ -32,6 +32,16 @@ under the GitHub Pages path.
 
 ## Check the documentation
 
+Run `npm run check:docs` from the project root after installing dependencies.
+CI runs the same offline check. It checks local Markdown links, heading
+anchors, images and the README picture sources. It flags skipped heading
+levels, missing or extra spaces after heading markers and missing image
+descriptions. It allows wide tables and long lines in examples.
+
+Read each finding as a path, line number and reason. Check external links,
+rendered tables, screenshot accuracy and the quality of alternative text
+manually. Review commands and examples against the current behaviour.
+
 Update affected guides and examples as you work. Follow the
 [documentation guide](../documentation-guide.md). Check links, commands
 and examples against the branch.
