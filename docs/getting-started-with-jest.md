@@ -1,70 +1,47 @@
-# Getting Started with Jest for TypeScript
+# Testing with Jest
 
-This document provides step-by-step instructions for setting up and using [Jest](https://jestjs.io/) for unit testing TypeScript projects.
+Run `npm test` from the project root after
+[installing the dependencies](development.md#run-the-website).
+The repository includes Jest, ts-jest and the
+[configuration](../jest.config.js). Jest reports the number of suites
+and tests that passed. A successful run exits with code 0.
 
-## Prerequisites
-- [Node.js](https://nodejs.org/) (version 16 or higher)
-- [npm](https://www.npmjs.com/) (included with Node.js)
-- A TypeScript project
+## Run one suite
 
-## 1. Install Jest and TypeScript Support
+To check the boundary between grades IT6 and IT7, run
 
-Run the following commands in your terminal:
-
-```
-npm install jest @types/jest ts-jest --save-dev
-```
-
-This installs:
-- `jest`: The Jest testing framework
-- `@types/jest`: TypeScript type definitions for Jest
-- `ts-jest`: A Jest transformer for TypeScript
-
-## 2. Configure Jest for TypeScript
-
-Create a `jest.config.js` file in your project root:
-
-```js
-module.exports = {
-  preset: 'ts-jest',
-  testEnvironment: 'node',
-  testMatch: ['**/*.test.ts', '**/*.spec.ts'],
-  transform: {
-    '^.+\\.tsx?$': 'ts-jest',
-  },
-};
+```sh
+npm test -- --runTestsByPath tests/Iso286GradeBoundary.test.ts
 ```
 
-## 3. Add Test Script
+Expect four passing tests. If one fails, compare the expected grade
+with the received grade and follow the file and line number in the output.
 
-Add or update the test script in your `package.json`:
+## Write a regression test
 
-```json
-"scripts": {
-  "test": "jest",
-}
-```
+Create a file ending in `.test.ts` under `tests/` or one of its
+subdirectories. A file ending in `.spec.ts` falls outside the project's
+test pattern. Add a case to an existing suite when it already sets up
+the public interface you need.
 
-## 4. Writing Your First Test
-
-Create a test file with a `.test.ts` extension.
-
-For example, create a dummy test file:
+For example, the [boundary suite](../tests/Iso286GradeBoundary.test.ts)
+uses `identify(upper, lower)` to check signed deviations in millimetres
+at a nominal dimension of 12 mm. The row over 10 mm up to 18 mm in
+[ISO 286-1:2010](iso-286-1-2010.md#international-tolerance-grades)
+gives widths of 0.011 mm for IT6 and 0.018 mm for IT7.
 
 ```typescript
-describe("Dummy Test", () => {
-    test("One should be one", () => {
-        expect(1).toBe(1);
-    });
-});
+expect(identify(0.018, 0)).toEqual(Iso286ToleranceStandard.fromToleranceGrade('IT7'));
+expect(identify(0.017999, 0)).toEqual(Iso286ToleranceStandard.fromToleranceGrade('IT6'));
 ```
 
-## 5. Running Tests
+The first case catches a rounding error that once rejected IT7 at its
+exact width. The second checks that a width one nanometre below the
+threshold still selects IT6.
 
-Run your tests with:
-
-```
-npm test
-```
-
-For additional information, refer to the [Jest documentation](https://jestjs.io/docs/getting-started).
+1. Run the affected suite before fixing the bug. Confirm the failure
+   shows the wrong result for your input.
+2. Make the correction and rerun that suite. Check both sides of the
+   boundary as well as the boundary itself.
+3. Run `npm test` to check the other suites. Follow the
+   [verification guide](contributing/verification.md) before review.
