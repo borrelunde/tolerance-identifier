@@ -8,7 +8,13 @@ export class CalculationHistory {
     private static readonly limit = 20;
 
     private readonly list = elementById("history-list");
+    private readonly clearButton = elementById("clear");
     private readonly emptyMessage = elementById("empty");
+
+    constructor() {
+        this.clearButton.onclick = () => this.clear();
+        this.clear();
+    }
 
     /**
      * Adds a calculation to the top of the history.
@@ -35,5 +41,12 @@ export class CalculationHistory {
         }
 
         this.emptyMessage.hidden = true;
+        this.clearButton.hidden = false;
+    }
+
+    private clear(): void {
+        this.list.replaceChildren();
+        this.emptyMessage.hidden = false;
+        this.clearButton.hidden = true;
     }
 }
