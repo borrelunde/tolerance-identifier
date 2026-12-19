@@ -22,9 +22,10 @@ Use only the skills needed for the remaining work.
   needs a new issue. [Plan the change](../../../docs/contributing/planning.md)
   and prefer separate branches and PRs for independent changes.
 - **Implement** — Confirm the [branch](../../../docs/contributing/branches.md)
-  before editing. Use [write-well](../write-well/SKILL.md) for prose,
-  [verify-change](../verify-change/SKILL.md) for evidence and
-  [commit](../commit/SKILL.md) for each finished change.
+  before editing. Use [write-documentation](../write-documentation/SKILL.md)
+  for guides and reference material, [write-well](../write-well/SKILL.md)
+  for other prose and [verify-change](../verify-change/SKILL.md) for
+  evidence. Use [commit](../commit/SKILL.md) for each finished change.
 - **Submit** — Use [create-pr](../create-pr/SKILL.md) to prepare the PR
   and [review-change](../review-change/SKILL.md) to assess the result.
   After revisions, revisit the affected checks and findings.
