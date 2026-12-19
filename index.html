@@ -25,6 +25,18 @@
             <svg aria-hidden="true"><use id="theme-icon" href="/icons.svg#moon"/></svg>
         </button>
     </div>
+
+    <nav aria-label="Main">
+        <a href="#identifier" aria-current="page">
+            <svg aria-hidden="true"><use href="/icons.svg#calculator"/></svg>
+            Identifier
+        </a>
+
+        <a href="#standards">
+            <svg aria-hidden="true"><use href="/icons.svg#book"/></svg>
+            Standards
+        </a>
+    </nav>
 </header>
 
 <main>
@@ -186,9 +198,53 @@
 
             <p>
                 The drawing and sizes show your limits. The standard may allow
-                less variation.
+                less variation. <a href="#standards">Compare the standards</a>
             </p>
         </details>
+    </section>
+
+    <section id="standards" hidden>
+        <h1>Standards</h1>
+        <p>Each range includes its upper limit. A dash means the class or grade is unavailable.</p>
+
+        <section class="panel">
+            <h2 id="general-tolerances-heading">ISO 2768-1:1989 · Linear deviations (mm)</h2>
+
+            <div class="scroll">
+                <table aria-labelledby="general-tolerances-heading">
+                    <thead>
+                        <tr>
+                            <th>Nominal dimension (mm)</th>
+                            <th>f · Fine</th>
+                            <th>m · Medium</th>
+                            <th>c · Coarse</th>
+                            <th>v · Very coarse</th>
+                        </tr>
+                    </thead>
+                    <tbody id="general-tolerances"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2 id="tolerance-grades-heading">ISO 286-1:2010 · Tolerance widths (µm)</h2>
+
+            <div class="scroll">
+                <table aria-labelledby="tolerance-grades-heading">
+                    <thead>
+                        <tr>
+                            <th>Nominal dimension (mm)</th>
+                            <th>IT6</th>
+                            <th>IT7</th>
+                            <th>IT8</th>
+                            <th>IT9</th>
+                            <th>IT10</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tolerance-grades"></tbody>
+                </table>
+            </div>
+        </section>
     </section>
 </main>
 </body>

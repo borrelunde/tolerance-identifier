@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - A browser calculator for symmetric tolerances and signed deviations, with
   examples, size limits, copyable results and light and dark themes.
+- Reference tables for ISO 2768 deviations and ISO 286 tolerance widths.
 - Measurements expose the minimum and maximum permitted sizes.
 - Identified standards report their edition, designation and classification.
 

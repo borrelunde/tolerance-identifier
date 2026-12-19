@@ -1,0 +1,31 @@
+#standards .panel {
+    margin-top: 24px;
+}
+
+#standards h2, th, td {
+    padding: 12px 16px;
+}
+
+.scroll {
+    overflow: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+th {
+    background: var(--subtle);
+}
+
+tr {
+    border-top: 1px solid var(--border);
+}
+
+tr > :first-child {
+    text-align: left;
+}
