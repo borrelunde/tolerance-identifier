@@ -1,4 +1,9 @@
-/** The upper deviation minus the lower deviation. ISO 286 specifies widths for each grade. */
+/**
+ * The tolerance width is the upper deviation minus the lower deviation.
+ * ISO 286-1:2010 specifies a width for each available grade in a nominal
+ * size range. The width alone does not specify the position of the
+ * tolerance zone relative to the nominal dimension.
+ */
 export class ToleranceWidth {
     /**
      * Creates a ToleranceWidth from a width in millimetres.
