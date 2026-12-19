@@ -52,6 +52,10 @@ export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdent
     /**
      * Checks whether the tolerance is wide enough for the grade.
      *
+     * Subtracting deviations and converting micrometres to millimetres can
+     * round the same width differently. A small allowance keeps an exact
+     * match at the grade boundary from being rejected.
+     *
      * @param tolerance the deviations specified for the dimension.
      * @param requiredWidth the width of the grade under consideration.
      * @returns true if the specified tolerance is wide enough for the grade.
@@ -61,6 +65,16 @@ export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdent
         const actualWidthInMillimetres = toleranceWidth.getWidthInMillimetres();
         const requiredWidthInMillimetres = requiredWidth.getWidthInMillimetres();
 
-        return actualWidthInMillimetres >= requiredWidthInMillimetres;
+        const largestOperand = Math.max(
+            Math.abs(tolerance.getUpper()),
+            Math.abs(tolerance.getLower()),
+            requiredWidthInMillimetres
+        );
+
+        const roundingAllowance = Number.EPSILON * largestOperand;
+
+        const shortfall = requiredWidthInMillimetres - actualWidthInMillimetres;
+
+        return actualWidthInMillimetres > 0 && shortfall <= roundingAllowance;
     }
 }
