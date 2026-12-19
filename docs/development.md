@@ -17,6 +17,7 @@ the browser.
 
 | Command | Purpose |
 | --- | --- |
+| `npm run check:docs` | Check local Markdown links, images, headings and formatting offline. |
 | `npm test` | Run the Jest test suite. |
 | `npm run build` | Type-check the app and Vite configuration, build the site in `dist/` and copy the license notices. |
 | `npm run verify-build` | Check the entry page, local asset paths and both license notices in the latest build. |
@@ -56,8 +57,8 @@ if an image loads during development but disappears in the preview.
 
 ## Deploy to GitHub Pages
 
-The [GitHub Actions workflow](../.github/workflows/ci-cd.yml) tests the
-code, checks types, builds the site and verifies the output for each pull
+The [GitHub Actions workflow](../.github/workflows/ci-cd.yml) checks Markdown,
+tests the code, checks types, builds the site and verifies the output for each pull
 request to `master`. Pull requests leave the published site unchanged.
 
 After a merge, the workflow repeats those checks on `master`. If they pass,
