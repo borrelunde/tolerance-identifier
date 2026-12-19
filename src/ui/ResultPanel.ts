@@ -1,5 +1,6 @@
 import {FormattedResult} from "./FormattedResult";
 import {elementById} from "./elementById";
+import {setIcon} from "./setIcon";
 
 /**
  * Displays the last calculation and keeps its size limits available to copy
@@ -45,7 +46,7 @@ export class ResultPanel {
         const badge = elementById("badge");
 
         elementById("status").classList.toggle("unmatched", !result.hasMatch);
-        elementById<SVGUseElement>("status-icon").setAttribute("href", "/icons.svg#" + icon);
+        setIcon("status-icon", icon);
 
         elementById("standard-name").textContent = result.standardName;
         elementById("description").textContent = result.description;

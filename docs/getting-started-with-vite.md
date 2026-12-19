@@ -1,61 +1,22 @@
-# Getting Started with Vite
+# Getting started with Vite
 
-This document provides step-by-step instructions for setting up and running a project using [Vite](https://vitejs.dev/).
+Follow the [development guide](development.md#run-the-website) to install
+the project dependencies and start Vite. It serves [index.html](../index.html)
+at `/` and reloads the page as you edit the source.
 
-## Prerequisites
-- [Node.js](https://nodejs.org/) (version 16 or higher)
-- [npm](https://www.npmjs.com/) (included with Node.js)
+## How asset paths work
 
-## 1. Install Vite
-Run the following command in your terminal:
+GitHub Pages serves the calculator under `/tolerance-identifier/`.
+[vite.config.ts](../vite.config.ts) sets that base path for both the
+production build and the local preview.
 
-```
-npm install vite --save-dev
-```
+Keep public images and icons in [public/](../public/). Refer to them
+from HTML or CSS with paths such as `/mark.svg`. During the build, Vite
+rewrites that path to `/tolerance-identifier/mark.svg`.
 
-## 2. Project Structure
-A typical Vite project contains the following structure:
+Vite leaves ordinary strings in TypeScript alone. To switch icons,
+use [setIcon](../src/ui/setIcon.ts). It changes the symbol after `#`
+and keeps the path Vite put in the HTML.
 
-```
-project-root/
-├─ src/
-│  └─ main.ts
-├─ index.html
-├─ package.json
-├─ vite.config.ts
-```
-
-## 3. Add Scripts
-Add the following scripts to the `package.json` file:
-
-```
-"scripts": {
-  "dev": "vite",
-  "build": "tsc && vite build",
-  "preview": "vite preview"
-}
-```
-
-## 4. Start the Development Server
-Run the following command:
-
-```
-npm run dev
-```
-
-Open a browser and navigate to the address shown in the terminal (typically http://localhost:5173).
-
-## 5. Build and Preview
-To create a production build:
-
-```
-npm run build
-```
-
-To preview the production build locally:
-
-```
-npm run preview
-```
-
-For additional information, refer to the [Vite documentation](https://vitejs.dev/guide/).
+After changing an asset, [check the production build](development.md#check-the-production-build).
+An image can load at `/` during development and still fail on GitHub Pages.

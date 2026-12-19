@@ -21,6 +21,17 @@ the browser.
 | `npm run build` | Check TypeScript, build the site in `dist/` and copy the license notices. |
 | `npm run preview` | Serve the most recent production build locally. |
 
+## Check the production build
+
+Run `npm run build`, then `npm run preview`. Open the address Vite prints,
+usually `http://localhost:4173/tolerance-identifier/`. The preview uses
+the same path as GitHub Pages. The development server uses `/`.
+
+Switch themes and check that the sun and moon icons alternate. Try
+25 ±0.2 mm, then 25 ±0.0001 mm. The check mark should change to an
+information icon when no standard fits. Open Standards and History,
+then return to Identifier.
+
 ## Follow a calculation
 
 1. [main.ts](../src/ui/main.ts) connects the form, result panel and history.

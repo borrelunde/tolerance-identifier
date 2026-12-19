@@ -7,6 +7,7 @@ import {ToleranceStandardIdentifierFactory} from "../ToleranceStandardIdentifier
 import {CalculatorController} from "./CalculatorController";
 import {StandardsReference} from "./StandardsReference";
 import {elementById} from "./elementById";
+import {setIcon} from "./setIcon";
 
 /**
  * Displays the page named in the URL fragment.
@@ -37,13 +38,12 @@ function showCurrentPage(): void {
 
 function setupThemeButton(): void {
     const button = elementById("theme");
-    const icon = elementById<SVGUseElement>("theme-icon");
 
     button.onclick = () => {
         const darkMode = document.documentElement.classList.toggle("dark");
 
         button.setAttribute("aria-pressed", String(darkMode));
-        icon.setAttribute("href", darkMode ? "/icons.svg#sun" : "/icons.svg#moon");
+        setIcon("theme-icon", darkMode ? "sun" : "moon");
     };
 }
 
