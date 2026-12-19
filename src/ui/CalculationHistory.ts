@@ -16,10 +16,18 @@ export class CalculationHistory {
      * When the list is full, the oldest entry drops off.
      *
      * @param summary the dimension, tolerance and result shown in the list.
+     * @param restore reloads the original measurement when the user selects it.
      */
-    add(summary: string): void {
+    add(summary: string, restore: () => void): void {
+        const restoreButton = document.createElement("button");
+        restoreButton.textContent = "Use again";
+        restoreButton.onclick = () => {
+            restore();
+            window.location.hash = "identifier";
+        };
+
         const entry = document.createElement("li");
-        entry.textContent = summary;
+        entry.append(summary, restoreButton);
         this.list.prepend(entry);
 
         if (this.list.childElementCount > CalculationHistory.limit) {

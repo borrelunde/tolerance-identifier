@@ -43,7 +43,7 @@ export class CalculatorController {
         const result = this.identify(measurement);
 
         this.resultPanel.show(result);
-        this.history.add(result.getSummary());
+        this.history.add(result.getSummary(), () => this.preview(measurement));
         this.resultPanel.scrollIntoView();
     }
 

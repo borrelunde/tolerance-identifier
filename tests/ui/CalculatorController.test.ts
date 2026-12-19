@@ -31,4 +31,17 @@ describe('CalculatorController', () => {
         expect(panel.scrollIntoView).toHaveBeenCalledTimes(1);
         expect(form.show).not.toHaveBeenCalled();
     });
+
+    test('Restoring a submitted calculation does not add a duplicate', () => {
+        calculator.submit(measurement);
+
+        expect(history.add).toHaveBeenCalledWith("25 ±0.2 mm · ISO 2768-m · Medium", expect.any(Function));
+
+        const restore = history.add.mock.calls[0][1];
+        restore();
+
+        expect(form.show).toHaveBeenCalledWith(measurement);
+        expect(panel.show).toHaveBeenCalledTimes(2);
+        expect(history.add).toHaveBeenCalledTimes(1);
+    });
 });
