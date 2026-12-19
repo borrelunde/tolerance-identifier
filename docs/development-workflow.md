@@ -31,8 +31,11 @@ callers can migrate.
 
 Use Node.js 22.12 or later and npm. Run `npm ci` in a fresh checkout or
 after dependency changes. For code changes, run `npm test -- --runInBand`
-and `npm run build`. For documentation, verify links and examples against
-the branch. Describe any manual checks and any checks you could not run.
+and `npm run build`, then `npm run verify-build`. For changes to the site
+or its assets,
+[check the production build](development.md#check-the-production-build)
+under the GitHub Pages path. For documentation, verify links and examples
+against the branch. Describe any manual checks and any checks you could not run.
 
 Stage only the intended paths. Review `git diff --cached` and run
 `git diff --cached --check` before committing. Check `git status --short`
@@ -50,3 +53,6 @@ changes, review the updated diff and rerun affected checks. Choose **Squash
 and merge** and confirm the final subject matches the pull request title.
 Preserve any breaking-change marker and migration instructions in the
 squash commit. Fetch the updated `master` before starting the next branch.
+
+After the merge, check the [deployment](development.md#deploy-to-github-pages)
+in **Actions** and verify the change on the published site.

@@ -3,6 +3,8 @@
 Find the ISO tolerance class or grade that fits a linear dimension.
 The calculator supports ISO 2768-1 and ISO 286-1.
 
+**[Open Tolerance Identifier](https://borrelunde.github.io/tolerance-identifier/)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/tolerance-identifier-dark.png">
   <img src="docs/images/tolerance-identifier.png" alt="The calculator matches 25 ±0.2 mm to ISO 2768-m (medium) and shows the permitted sizes of 24.8 to 25.2 mm.">

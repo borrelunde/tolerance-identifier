@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/copy-licenses.mjs",
+    "verify-build": "node --test scripts/verify-build.mjs",
     "preview": "vite preview",
     "test": "jest"
   },

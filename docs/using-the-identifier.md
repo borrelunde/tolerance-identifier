@@ -1,6 +1,7 @@
 # Using the identifier
 
-Enter the nominal dimension and tolerance in millimetres. You can use a
+[Open the calculator](https://borrelunde.github.io/tolerance-identifier/)
+and enter the nominal dimension and tolerance in millimetres. You can use a
 decimal point or comma. Choose **Identify tolerance** to see the result.
 
 ## Choose the input mode
