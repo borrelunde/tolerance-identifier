@@ -20,6 +20,13 @@ Open the local address Vite prints in the terminal.
 | `npm run build` | Check TypeScript, build the site in `dist/` and copy the license notices. |
 | `npm run preview` | Serve the most recent production build locally. |
 
+## Measurement inputs
+
+[DimensionInputParser](../src/ui/DimensionInputParser.ts) validates the
+[measurement inputs](using-the-identifier.md).
+[FormattedResult](../src/ui/FormattedResult.ts) formats a measurement and
+its match for display or copying. Neither class depends on the DOM.
+
 ## License notices
 
 The [postbuild script](../scripts/copy-licenses.mjs) copies the project

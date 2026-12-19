@@ -36,18 +36,6 @@ with a verb such as *Finds*, *Checks* or *Creates*. Keep it to one short
 sentence. Put examples, exceptions to a rule or reasons for a calculation
 in a separate paragraph. Omit that paragraph when the summary is enough.
 
-For the `fromToleranceGrade` factory in
-[`Iso286ToleranceStandard`](../src/Iso286ToleranceStandard.ts), a concise
-comment could read as follows.
-
-```typescript
-/**
- * Creates an ISO 286-1:2010 standard for a given grade.
- *
- * @param toleranceGrade the international tolerance grade, from IT6 to IT10.
- */
-```
-
 In [`Iso286ToleranceStandardIdentifier`](../src/Iso286ToleranceStandardIdentifier.ts),
 the first sentence tells the caller which grade wins. The next paragraph
 explains how the dimension and tolerance affect the choice.
@@ -75,15 +63,33 @@ signature and spend the words in the comment on their meaning.
   `null`, `false` or several possible matches have a specific meaning.
 - `@throws` — Name the error and state what triggers it.
 
+A small example can prevent a unit or sign mistake. This one from
+[`DimensionInputParser`](../src/ui/DimensionInputParser.ts) makes clear
+that the user enters the magnitude of one deviation.
+
+```typescript
+/**
+ * Reads a nominal dimension and a symmetric tolerance.
+ *
+ * For example, a tolerance of 0.2 gives deviations of +0.2 and −0.2 mm.
+ *
+ * @param nominalDimension the nominal dimension in millimetres.
+ * @param toleranceMagnitude the positive value after the ± sign, in millimetres.
+ * @throws InvalidDimensionInput if a field or the resulting size limits are invalid.
+ */
+```
+
 ## Keep explanations close to the code
 
-Use a short `//` comment beside a decision whose reason may be easy to miss.
+Use a short `//` comment beside a decision whose reason may be easy to
+miss.
 
 ## Choose where to put longer explanations
 
 Keep the [README](../README.md) high-level. Describe the tool, give a
 short example and link to the relevant guides.
 
+- Put instructions and worked examples in the [user guide](using-the-identifier.md).
 - Put setup, build and project structure in the [development guide](development.md).
 - Keep detailed standard references in their own files under `docs/`.
 
