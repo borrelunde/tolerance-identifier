@@ -11,8 +11,8 @@ magnitude and width, and between a class and a grade.
 
 **Symmetric** applies the same tolerance in both directions. For a drawing
 marked **25 ±0.2 mm**, enter `25` for the nominal dimension and `0.2` for
-the tolerance. The permitted sizes run from 24.8 to 25.2 mm. The tolerance
-width is 0.4 mm, and the match is **ISO 2768-m** (medium).
+the tolerance magnitude. The permitted sizes run from 24.8 to 25.2 mm.
+The width is 0.4 mm, and the match is **ISO 2768-m** (medium).
 
 **Deviations** lets you enter each signed offset separately. For a **12 mm**
 dimension with an upper deviation of **+0.018 mm** and a lower deviation

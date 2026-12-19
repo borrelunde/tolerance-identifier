@@ -20,7 +20,7 @@ export class DimensionInputParser {
     /**
      * Reads a nominal dimension and a symmetric tolerance.
      *
-     * For example, a tolerance of 0.2 gives deviations of +0.2 and −0.2 mm.
+     * For example, a magnitude of 0.2 mm gives deviations of +0.2 and −0.2 mm.
      *
      * @param nominalDimension the nominal dimension in millimetres.
      * @param toleranceMagnitude the positive value after the ± sign, in millimetres.
