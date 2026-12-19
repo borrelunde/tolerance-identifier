@@ -4,6 +4,9 @@
 and enter the nominal dimension and tolerance in millimetres. You can use a
 decimal point or comma. Choose **Identify tolerance** to see the result.
 
+See the [glossary](../GLOSSARY.md) for the difference between tolerance
+magnitude and width, and between a class and a grade.
+
 ## Choose the input mode
 
 **Symmetric** applies the same tolerance in both directions. For a drawing
