@@ -36,63 +36,63 @@ describe('ChainedIso2768AndIso286ToleranceStandardIdentifier', () => {
 
     describe('When identifying tolerance standard for 12 mm with varying tolerances', () => {
 
-        test('Should identify ISO 2768 v for tolerance ±1.0 mm', () => {
+        test('Matches ISO 2768-v for ±1.0 mm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), SymmetricalTolerance.fromMillimetres(1.0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
         });
 
-        test('Should identify ISO 2768 c for tolerance ±0.5 mm', () => {
+        test('Matches ISO 2768-c for ±0.5 mm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), SymmetricalTolerance.fromMillimetres(0.5));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
         });
 
-        test('Should identify ISO 2768 m for tolerance ±0.2 mm', () => {
+        test('Matches ISO 2768-m for ±0.2 mm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), SymmetricalTolerance.fromMillimetres(0.2));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
         });
 
-        test('Should identify ISO 2768 f for tolerance ±0.1 mm', () => {
+        test('Matches ISO 2768-f for ±0.1 mm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), SymmetricalTolerance.fromMillimetres(0.1));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
         });
 
-        test('Should identify ISO 286 IT10 for tolerance +70/-0 um', () => {
+        test('Matches ISO 286 grade IT10 for deviations of +70 µm and 0 µm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), DeviationTolerance.fromUpperAndLowerBoundsInMicrometres(70, 0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso286ToleranceStandard.fromToleranceGrade('IT10'));
         });
 
-        test('Should identify ISO 286 IT9 for tolerance +43/-0 um', () => {
+        test('Matches ISO 286 grade IT9 for deviations of +43 µm and 0 µm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), DeviationTolerance.fromUpperAndLowerBoundsInMicrometres(43, 0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso286ToleranceStandard.fromToleranceGrade('IT9'));
         });
 
-        test('Should identify ISO 286 IT8 for tolerance +27/-0 um', () => {
+        test('Matches ISO 286 grade IT8 for deviations of +27 µm and 0 µm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), DeviationTolerance.fromUpperAndLowerBoundsInMicrometres(27, 0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso286ToleranceStandard.fromToleranceGrade('IT8'));
         });
 
-        test('Should identify ISO 286 IT7 for tolerance +18/-0 um', () => {
+        test('Matches ISO 286 grade IT7 for deviations of +18 µm and 0 µm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), DeviationTolerance.fromUpperAndLowerBoundsInMicrometres(18, 0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
             expect(result).toStrictEqual(Iso286ToleranceStandard.fromToleranceGrade('IT7'));
         });
 
-        test('Should identify ISO 286 IT6 for tolerance +11/-0 um', () => {
+        test('Matches ISO 286 grade IT6 for deviations of +11 µm and 0 µm', () => {
             const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                 Dimension.fromMillimetres(12.0), DeviationTolerance.fromUpperAndLowerBoundsInMicrometres(11, 0));
             const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
