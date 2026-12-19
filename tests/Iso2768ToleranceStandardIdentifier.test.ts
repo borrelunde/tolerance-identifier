@@ -31,7 +31,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
     // The tests cover for each nominal size range and their tolerance classes:
     // - Floor and ceiling dimensions
-    // - Dimensions with exact symmetrical and deviation tolerances
+    // - Dimensions with exact symmetric and deviation tolerances
     // - Dimensions with wider tolerances that are narrower than the next class
     // - Dimensions with too tight tolerances
     // - Dimensions with too wide tolerances
@@ -47,14 +47,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.05));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3), SymmetricalTolerance.fromMillimetres(0.05));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -68,7 +68,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3), SymmetricalTolerance.fromMillimetres(0.09));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -82,14 +82,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.01));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -113,14 +113,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -134,7 +134,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3), SymmetricalTolerance.fromMillimetres(0.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -148,14 +148,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.09));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -179,14 +179,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -200,7 +200,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with much wider symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for dimension with much wider symmetric tolerance', () => {
                 // There is no 'very coarse' tolerance for this nominal size range.
                 // Therefore, there is no wider limit for this tolerance class.
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
@@ -218,7 +218,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(0.5), SymmetricalTolerance.fromMillimetres(0.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -240,14 +240,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.05));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.05));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -261,7 +261,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.09));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -275,14 +275,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.01));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -306,14 +306,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -327,7 +327,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.29));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -341,14 +341,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.09));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -372,14 +372,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -393,7 +393,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -407,14 +407,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.29));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -438,14 +438,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -459,7 +459,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -473,7 +473,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3.01), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -493,14 +493,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -514,7 +514,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(15), SymmetricalTolerance.fromMillimetres(0.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -528,14 +528,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.05));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -559,14 +559,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -580,7 +580,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(15), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -594,14 +594,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -625,14 +625,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -646,7 +646,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(15), SymmetricalTolerance.fromMillimetres(0.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -660,14 +660,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(1.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -691,14 +691,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(1.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30), SymmetricalTolerance.fromMillimetres(1.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -712,7 +712,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(15), SymmetricalTolerance.fromMillimetres(1.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -726,7 +726,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(6.01), SymmetricalTolerance.fromMillimetres(0.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -746,14 +746,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.15));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120), SymmetricalTolerance.fromMillimetres(0.15));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -767,7 +767,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(60), SymmetricalTolerance.fromMillimetres(0.29));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -781,14 +781,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.1));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -812,14 +812,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -833,7 +833,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(60), SymmetricalTolerance.fromMillimetres(0.79));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -847,14 +847,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.29));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -878,14 +878,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -899,7 +899,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(60), SymmetricalTolerance.fromMillimetres(1.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -913,14 +913,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(0.79));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(1.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -944,14 +944,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(1.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120), SymmetricalTolerance.fromMillimetres(1.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -965,7 +965,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(60), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -979,7 +979,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(30.01), SymmetricalTolerance.fromMillimetres(1.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -999,14 +999,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1020,7 +1020,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(250), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1034,14 +1034,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(0.15));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1065,14 +1065,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1086,7 +1086,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(250), SymmetricalTolerance.fromMillimetres(1.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1100,14 +1100,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(0.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1131,14 +1131,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1152,7 +1152,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(250), SymmetricalTolerance.fromMillimetres(2.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1166,14 +1166,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(1.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(2.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1197,14 +1197,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(2.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400), SymmetricalTolerance.fromMillimetres(2.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1218,7 +1218,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(250), SymmetricalTolerance.fromMillimetres(3.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1232,7 +1232,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(120.01), SymmetricalTolerance.fromMillimetres(2.49));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1252,14 +1252,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1273,7 +1273,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(700), SymmetricalTolerance.fromMillimetres(0.79));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1287,14 +1287,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(0.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1318,14 +1318,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000), SymmetricalTolerance.fromMillimetres(0.8));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1339,7 +1339,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(700), SymmetricalTolerance.fromMillimetres(1.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1353,14 +1353,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(0.79));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1384,14 +1384,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1405,7 +1405,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(700), SymmetricalTolerance.fromMillimetres(3.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1419,14 +1419,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(1.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1450,14 +1450,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1471,7 +1471,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(700), SymmetricalTolerance.fromMillimetres(5.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1485,7 +1485,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(400.01), SymmetricalTolerance.fromMillimetres(3.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1505,14 +1505,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-f', () => {
 
-            test('Should identify \'fine\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'fine\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000), SymmetricalTolerance.fromMillimetres(0.5));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1526,7 +1526,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should identify \'fine\' for dimension with wider symmetrical tolerance narrower than \'medium\'', () => {
+            test('Should identify \'fine\' for dimension with wider symmetric tolerance narrower than \'medium\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1500), SymmetricalTolerance.fromMillimetres(1.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1540,14 +1540,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(0.3));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('f'));
             });
 
-            test('Should not identify \'fine\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'fine\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1571,14 +1571,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1592,7 +1592,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1500), SymmetricalTolerance.fromMillimetres(2.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1606,14 +1606,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(1.19));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(3.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1637,14 +1637,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(3.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000), SymmetricalTolerance.fromMillimetres(3.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1658,7 +1658,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1500), SymmetricalTolerance.fromMillimetres(5.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1672,14 +1672,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(2.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(6.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1703,14 +1703,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(6.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000), SymmetricalTolerance.fromMillimetres(6.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1724,7 +1724,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1500), SymmetricalTolerance.fromMillimetres(7.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1738,7 +1738,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(1000.01), SymmetricalTolerance.fromMillimetres(5.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1760,14 +1760,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-m', () => {
 
-            test('Should identify \'medium\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'medium\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(4000), SymmetricalTolerance.fromMillimetres(2.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1781,7 +1781,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should identify \'medium\' for dimension with wider symmetrical tolerance narrower than \'coarse\'', () => {
+            test('Should identify \'medium\' for dimension with wider symmetric tolerance narrower than \'coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3000), SymmetricalTolerance.fromMillimetres(3.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1795,14 +1795,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(1.2));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('m'));
             });
 
-            test('Should not identify \'medium\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'medium\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1826,14 +1826,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-c', () => {
 
-            test('Should identify \'coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(4000), SymmetricalTolerance.fromMillimetres(4.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1847,7 +1847,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should identify \'coarse\' for dimension with wider symmetrical tolerance narrower than \'very coarse\'', () => {
+            test('Should identify \'coarse\' for dimension with wider symmetric tolerance narrower than \'very coarse\'', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3000), SymmetricalTolerance.fromMillimetres(7.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1861,14 +1861,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(3.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).not.toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('c'));
             });
 
-            test('Should not identify \'coarse\' for dimension with too wide symmetrical tolerance', () => {
+            test('Should not identify \'coarse\' for dimension with too wide symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(8.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1892,14 +1892,14 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
 
         describe('ISO 2768-v', () => {
 
-            test('Should identify \'very coarse\' for floor dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for floor dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(8.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for ceiling dimension with exact symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for ceiling dimension with exact symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(4000), SymmetricalTolerance.fromMillimetres(8.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1913,7 +1913,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should identify \'very coarse\' for dimension with wider symmetrical tolerance', () => {
+            test('Should identify \'very coarse\' for dimension with wider symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(3000), SymmetricalTolerance.fromMillimetres(10.0));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);
@@ -1927,7 +1927,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
                 expect(result).toStrictEqual(Iso2768ToleranceStandard.fromToleranceClass('v'));
             });
 
-            test('Should not identify \'very coarse\' for dimension with too tight symmetrical tolerance', () => {
+            test('Should not identify \'very coarse\' for dimension with too tight symmetric tolerance', () => {
                 const dimension: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(
                     Dimension.fromMillimetres(2000.01), SymmetricalTolerance.fromMillimetres(7.99));
                 const result: ToleranceStandard | null = identifier.identifyToleranceStandard(dimension);

@@ -1,8 +1,8 @@
 import {Tolerance} from "./Tolerance";
 
 /**
- * Represents a tolerance with equal upper and lower bounds, but opposite
- * signs. For example, ±0.2 mm.
+ * A symmetric tolerance has deviations of equal magnitude and opposite signs.
+ * For ±0.2 mm the upper deviation is +0.2 mm and the lower is −0.2 mm.
  */
 export class SymmetricalTolerance implements Tolerance {
 
