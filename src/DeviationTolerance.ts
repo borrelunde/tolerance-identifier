@@ -6,10 +6,22 @@ import {Tolerance} from "./Tolerance";
  */
 export class DeviationTolerance implements Tolerance {
 
+    /**
+     * The constructor is private so callers choose the factory that matches
+     * their units. Both factories pass deviations in millimetres.
+     *
+     * @param upper the maximum size minus the nominal dimension, in millimetres.
+     * @param lower the minimum size minus the nominal dimension, in millimetres.
+     * @throws Error if either deviation is not finite.
+     * @throws Error if the upper deviation is less than the lower deviation.
+     */
     private constructor(private readonly upper: number, private readonly lower: number) {
+        // The fields are assigned via parameter properties.
+        // Guard against non-finite deviations.
         if (!Number.isFinite(upper) || !Number.isFinite(lower)) {
             throw new Error("Both upper and lower bounds must be finite numbers.");
         }
+        // Equal deviations are allowed and give a tolerance width of zero.
         if (upper < lower) {
             throw new Error("Upper bound must be greater than or equal to lower bound.");
         }
