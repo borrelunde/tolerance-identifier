@@ -6,7 +6,7 @@ import {Tolerance} from "./Tolerance";
 import {ISO_286_TABLE} from "./iso-286-table";
 import {ToleranceWidth} from "./ToleranceWidth";
 import {ToleranceConverter} from "./ToleranceConverter";
-import {Iso286ToleranceStandard} from "./Iso286ToleranceStandard";
+import {Iso286ToleranceGrade, Iso286ToleranceStandard} from "./Iso286ToleranceStandard";
 
 /**
  * Tolerance standard identifier for ISO 286-1:2010.
@@ -32,33 +32,18 @@ export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdent
             return null;
         }
 
-        // Mapping tolerance grades to associated tolerance widths so that they can be iterated over readably in the
-        // next step. The order of the grades is important. By starting with the widest width and going to the
-        // narrower widths, it ensures that the widest appropriate tolerance grade is matched.
-        const toleranceGrades: Array<{
-            toleranceGrade: 'IT6' | 'IT7' | 'IT8' | 'IT9' | 'IT10',
-            associatedToleranceWidth: ToleranceWidth | null
-        }> = [
-            {toleranceGrade: 'IT10', associatedToleranceWidth: range.IT10},
-            {toleranceGrade: 'IT9', associatedToleranceWidth: range.IT9},
-            {toleranceGrade: 'IT8', associatedToleranceWidth: range.IT8},
-            {toleranceGrade: 'IT7', associatedToleranceWidth: range.IT7},
-            {toleranceGrade: 'IT6', associatedToleranceWidth: range.IT6}
-        ];
+        const gradesFromWidestToNarrowest: Iso286ToleranceGrade[] = ['IT10', 'IT9', 'IT8', 'IT7', 'IT6'];
 
-        // Iterating over the tolerance grades to find the widest one that covers the tolerance.
-        for (const {toleranceGrade, associatedToleranceWidth} of toleranceGrades) {
-            // The associated tolerance width may be null if the tolerance grade
-            // is undefined for the current range. Skip in that case.
-            if (associatedToleranceWidth === null) {
+        for (const grade of gradesFromWidestToNarrowest) {
+            const requiredWidth = range[grade];
+
+            if (requiredWidth === null) {
                 continue;
             }
 
             const toleranceWidth: ToleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
-            const isWiderOrEqualToToleranceGrade: boolean = toleranceWidth.getWidthInMillimetres() >= associatedToleranceWidth.getWidthInMillimetres();
-
-            if (isWiderOrEqualToToleranceGrade) {
-                return Iso286ToleranceStandard.fromToleranceGrade(toleranceGrade);
+            if (toleranceWidth.getWidthInMillimetres() >= requiredWidth.getWidthInMillimetres()) {
+                return Iso286ToleranceStandard.fromToleranceGrade(grade);
             }
         }
 
