@@ -20,6 +20,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Breaking change** for callers of `ToleranceCoverageChecker`. Replace
+  `isToleranceCovered(outer, inner)` with `covers(outer, inner)`. Keep the
+  argument order. The inner tolerance must fit within the outer tolerance.
 - **Breaking change** for custom implementations of `ToleranceStandard`.
   Replace empty marker objects with a readonly `reference` string for the
   edition and two methods, `getDesignation()` and `getClassification()`,

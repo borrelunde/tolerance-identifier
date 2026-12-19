@@ -1,25 +1,21 @@
 import {Tolerance} from "./Tolerance";
 
 /**
- * Utility class that provides a method to check if one tolerance covers another.
+ * Compares tolerance zones at the same nominal dimension.
  */
 export class ToleranceCoverageChecker {
 
     /**
-     * Checks if a tolerance is covered by another tolerance.
+     * Checks whether the inner tolerance fits entirely within the outer tolerance.
      *
-     * A tolerance is considered covered if it's wider than or equal to the other
-     * tolerance. Meaning its upper bound is greater than or equal to the other
-     * tolerance's upper bound, and its lower bound is less than or equal to the
-     * other tolerance's lower bound.
+     * Either or both limits may coincide. For example, ±0.2 mm covers
+     * ±0.1 mm and ±0.2 mm, but cannot cover ±0.3 mm.
      *
-     * For example, a tolerance of ±0.2 mm covers a tolerance of ±0.2 mm and ±0.3,
-     * but not a tolerance of ±0.1 mm.
-     *
-     * @param candidate the tolerance being checked for coverage.
-     * @param cover the tolerance that may cover the candidate tolerance.
+     * @param outerTolerance the tolerance that sets the permitted limits.
+     * @param innerTolerance the tolerance to check against those limits.
      */
-    static isToleranceCovered(candidate: Tolerance, cover: Tolerance): boolean {
-        return candidate.getUpper() >= cover.getUpper() && candidate.getLower() <= cover.getLower();
+    static covers(outerTolerance: Tolerance, innerTolerance: Tolerance): boolean {
+        return outerTolerance.getUpper() >= innerTolerance.getUpper()
+            && outerTolerance.getLower() <= innerTolerance.getLower();
     }
 }
