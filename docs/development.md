@@ -18,7 +18,7 @@ the browser.
 | Command | Purpose |
 | --- | --- |
 | `npm run check:docs` | Check local Markdown links, images, headings and formatting offline. |
-| `npm test` | Run the Jest test suite. |
+| `npm test` | Run Jest, including the [ISO table and example checks](contributing/verification.md#check-the-iso-tables-and-worked-examples). |
 | `npm run build` | Type-check the app and Vite configuration, build the site in `dist/` and copy the license notices. |
 | `npm run verify-build` | Check the entry page, local asset paths and both license notices in the latest build. |
 | `npm run preview` | Serve the most recent production build locally. |

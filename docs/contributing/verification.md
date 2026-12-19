@@ -14,6 +14,21 @@ edition. Test values on both sides of a boundary as well as the boundary
 itself. The [ISO 286 grade tests](../../tests/Iso286GradeBoundary.test.ts)
 show how to check widths at and just below 18 µm.
 
+## Check the ISO tables and worked examples
+
+Run `npm test -- --runTestsByPath tests/Documentation.test.ts` from the
+project root. The full `npm test` command in CI includes this suite.
+It compares the linear classes and IT6 through IT10 with the reference
+tables, including range endpoints and unavailable cells. It also submits
+the [worked examples](../using-the-identifier.md#worked-examples) through
+the input parser and calculator and checks the limits, width and match.
+
+Keep the examples in plain table cells. Use ± for a magnitude and a
+slash between signed deviations. A failure names the input or the range
+and column to inspect. Agreement between project files cannot establish
+that the values are correct. For a calculation change, independently
+verify the relevant row against the cited edition of the standard.
+
 ## Check the code before review
 
 Follow the [setup instructions](../development.md#run-the-website).
