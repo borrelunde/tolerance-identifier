@@ -19,4 +19,16 @@ describe('ISO 286 grades at the 18 µm boundary for a 12 mm dimension', () => {
     test('An exact width of 0.018 mm matches IT7', () => {
         expect(identify(0.018, 0)).toEqual(Iso286ToleranceStandard.fromToleranceGrade('IT7'));
     });
+
+    test('Shifting both deviations by 0.01 mm preserves the grade', () => {
+        expect(identify(0.028, 0.010)).toEqual(Iso286ToleranceStandard.fromToleranceGrade('IT7'));
+    });
+
+    test('A width one nanometre below the boundary matches IT6', () => {
+        expect(identify(0.017999, 0)).toEqual(Iso286ToleranceStandard.fromToleranceGrade('IT6'));
+    });
+
+    test('A width below IT6 has no match', () => {
+        expect(identify(0.010, 0)).toBeNull();
+    });
 });
