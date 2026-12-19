@@ -1,10 +1,195 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Identify ISO 2768 classes and ISO 286 grades from a nominal dimension and tolerance.">
     <title>Tolerance Identifier</title>
+    <link rel="icon" href="/mark.svg">
+    <link rel="stylesheet" href="/src/ui/styles/index.css">
+    <script type="module" src="/src/ui/main.ts"></script>
 </head>
 <body>
-    <h1>Nothing here yet.</h1>
+<header>
+    <div class="bar">
+        <a class="brand" href="#identifier">
+            <img src="/mark.svg" width="34" height="34" alt="">
+            Tolerance Identifier
+        </a>
+
+        <a class="source-link" href="https://github.com/borrelunde/tolerance-identifier" aria-label="Source code on GitHub">
+            <span>Source code</span>
+        </a>
+
+        <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+            <svg aria-hidden="true"><use id="theme-icon" href="/icons.svg#moon"/></svg>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section id="identifier">
+        <div class="heading">
+            <div>
+                <h1>Identify a tolerance</h1>
+                <p>Find the ISO class or grade that fits your dimension and tolerance.</p>
+            </div>
+
+            <label class="examples">
+                Load example
+                <svg aria-hidden="true"><use href="/icons.svg#down"/></svg>
+                <select id="examples" aria-label="Load example">
+                    <option value="" disabled selected>Load example</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="workspace">
+            <form id="dimension-form" class="panel" novalidate>
+                <div class="panel-header">
+                    <h2>
+                        <svg aria-hidden="true"><use href="/icons.svg#sliders"/></svg>
+                        Measurements
+                    </h2>
+
+                    <button type="reset" class="plain">
+                        <svg aria-hidden="true"><use href="/icons.svg#reset"/></svg>
+                        Reset
+                    </button>
+                </div>
+
+                <div class="fields">
+                    <label>
+                        Nominal dimension
+                        <span class="field">
+                            <input id="nominal" inputmode="decimal" required>
+                            mm
+                        </span>
+                    </label>
+
+                    <fieldset>
+                        <legend>Tolerance type</legend>
+
+                        <div class="modes">
+                            <label>
+                                <input type="radio" id="symmetrical-mode" name="mode" checked>
+                                Symmetric
+                            </label>
+
+                            <label>
+                                <input type="radio" id="deviation-mode" name="mode">
+                                Deviations
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <label id="symmetric">
+                        Tolerance
+                        <span class="field">
+                            <span>±</span>
+                            <input id="amount" inputmode="decimal" required>
+                            mm
+                        </span>
+                    </label>
+
+                    <div id="bounds" hidden>
+                        <label>
+                            Upper deviation
+                            <span class="field">
+                                <input id="upper" required>
+                                mm
+                            </span>
+                        </label>
+
+                        <label>
+                            Lower deviation
+                            <span class="field">
+                                <input id="lower" required>
+                                mm
+                            </span>
+                        </label>
+                    </div>
+
+                    <p role="alert" id="error" hidden></p>
+
+                    <button type="submit" class="primary">
+                        Identify tolerance
+                        <svg aria-hidden="true"><use href="/icons.svg#arrow"/></svg>
+                    </button>
+                </div>
+            </form>
+
+            <section id="result" class="panel result" aria-live="polite">
+                <div class="panel-header">
+                    <h2>
+                        <svg id="status" aria-hidden="true">
+                            <use id="status-icon" href="/icons.svg#check"/>
+                        </svg>
+                        <span id="result-title">Identification result</span>
+                    </h2>
+
+                    <button id="copy-result" class="plain">
+                        <svg aria-hidden="true"><use href="/icons.svg#copy"/></svg>
+                        <span id="copy-label">Copy result</span>
+                    </button>
+                </div>
+
+                <div class="output">
+                    <div class="match">
+                        <h3 id="standard-name"></h3>
+                        <span id="badge"></span>
+                    </div>
+
+                    <p id="description"></p>
+
+                    <figure>
+                        <figcaption id="dimension-label"></figcaption>
+                        <img src="/dimension.svg" alt="Overall length of a stepped shaft">
+                    </figure>
+
+                    <dl>
+                        <div>
+                            <dt>Minimum size</dt>
+                            <dd><b id="minimum-size"></b> <span>mm</span></dd>
+                        </div>
+
+                        <div>
+                            <dt>Maximum size</dt>
+                            <dd><b id="maximum-size"></b> <span>mm</span></dd>
+                        </div>
+
+                        <div>
+                            <dt>Tolerance width</dt>
+                            <dd><b id="tolerance-width"></b> <span>mm</span></dd>
+                        </div>
+                    </dl>
+                </div>
+            </section>
+        </div>
+
+        <details>
+            <summary>
+                <svg aria-hidden="true"><use href="/icons.svg#info"/></svg>
+                How the identifier works
+                <svg aria-hidden="true"><use href="/icons.svg#down"/></svg>
+            </summary>
+
+            <p>
+                The identifier checks ISO 2768 first. It chooses the widest class
+                that keeps both ends of the tolerance within your limits.
+            </p>
+
+            <p>
+                If no class fits, it checks ISO 286 grades IT6 through IT10.
+                It compares widths only and chooses the widest grade that fits.
+            </p>
+
+            <p>
+                The drawing and sizes show your limits. The standard may allow
+                less variation.
+            </p>
+        </details>
+    </section>
+</main>
 </body>
 </html>

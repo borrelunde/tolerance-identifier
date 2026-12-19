@@ -82,7 +82,12 @@ that the user enters the magnitude of one deviation.
 ## Keep explanations close to the code
 
 Use a short `//` comment beside a decision whose reason may be easy to
-miss.
+miss. For example, [`DimensionForm`](../src/ui/DimensionForm.ts) explains
+why it leaves the symmetric field empty for unequal deviations.
+
+```typescript
+// Halving an asymmetric interval would silently shift both limits.
+```
 
 ## Choose where to put longer explanations
 

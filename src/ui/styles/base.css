@@ -1,0 +1,184 @@
+:root {
+    color-scheme: light;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --control-height: 2rem;
+    --control-height-large: 2.5rem;
+    --action: #1f883d;
+    --action-hover: #1a7f37;
+    --active-tab: #fd8c73;
+
+    --page: #fff;
+    --subtle: #f6f8fa;
+    --hover: #eff2f5;
+    --border: #d1d9e0;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #0969da;
+    --success-text: #1a7f37;
+    --success: #dafbe1;
+    --error: #cf222e;
+    --plot: #f6faff;
+    --dot: #c8dcf4;
+    --shadow: 0 1px 2px #1f23280a;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --action: #238636;
+    --action-hover: #29903b;
+    --active-tab: #f78166;
+    --page: #0d1117;
+    --subtle: #151b23;
+    --hover: #212830;
+    --border: #3d444d;
+    --text: #f0f6fc;
+    --muted: #a6b0bb;
+    --accent: #79c0ff;
+    --success-text: #56d364;
+    --success: #163624;
+    --error: #ff7b72;
+    --plot: #0f2035;
+    --dot: #203d5e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--page);
+    font: 0.875rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+}
+
+h1, h2, h3, p, figure, dl, dd, ol {
+    margin: 0;
+}
+
+h1, h2, h3, .brand, summary, legend, label {
+    font-weight: var(--weight-semibold);
+}
+
+h1 {
+    font-size: 1.75rem;
+    letter-spacing: -.65px;
+}
+
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    letter-spacing: -.5px;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: var(--accent);
+}
+
+svg {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+button, select, summary, .modes label {
+    cursor: pointer;
+}
+
+button, .examples {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--weight-medium);
+    height: var(--control-height);
+    padding: 0 12px;
+    background: var(--subtle);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+}
+
+button:hover, .examples:hover, .modes label:hover {
+    background: var(--hover);
+}
+
+:focus-visible, .examples:focus-within, .field:focus-within, .modes label:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+main {
+    padding: 40px 0 64px;
+}
+
+.heading, .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.heading {
+    margin-bottom: 24px;
+}
+
+h1 + p {
+    font-size: 0.875rem;
+    margin-top: 4px;
+}
+
+.panel, details {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    background: var(--subtle);
+    border-bottom: 1px solid var(--border);
+    border-radius: 8px 8px 0 0;
+    padding: 0 20px;
+    min-height: 52px;
+}
+
+.plain {
+    color: var(--muted);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0 7px;
+    margin-right: -7px;
+    gap: 6px;
+    font-size: 0.8125rem;
+}
+
+.plain svg {
+    width: 16px;
+}

@@ -1,7 +1,7 @@
 {
   "name": "tolerance-identifier",
   "version": "1.0.0",
-  "description": "",
+  "description": "Identify ISO tolerance classes and grades for linear dimensions.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

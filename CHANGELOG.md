@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- A browser calculator for symmetric tolerances and signed deviations, with
+  examples, size limits, copyable results and light and dark themes.
 - Measurements expose the minimum and maximum permitted sizes.
 - Identified standards report their edition, designation and classification.
 
