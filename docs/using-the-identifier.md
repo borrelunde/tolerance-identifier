@@ -41,3 +41,11 @@ After editing, submit again to update the previous result.
 The drawing and sizes reflect your input. The matching standard may allow
 less variation. For example, **25 ±0.21 mm** still matches the medium
 class, which allows ±0.2 mm.
+
+## Compare standards
+
+Open **Standards** to compare ISO 2768 deviations in millimetres with
+ISO 286 widths in micrometres. Each row includes its upper limit.
+“From” includes the lower limit and “Over” excludes it. A dash means
+that a class or grade is unavailable. Scroll a table sideways on narrow
+screens to see all columns.
