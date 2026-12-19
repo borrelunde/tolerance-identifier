@@ -3,6 +3,11 @@
 This TypeScript calculator matches measurements to ISO tolerance classes
 and grades.
 
+Check the current state first. Continue on the relevant issue, branch or
+pull request. Reuse verification results while their inputs still match.
+When asked to follow the project workflow, use
+[contribute](.agents/skills/contribute/SKILL.md).
+
 - For contributions, follow the relevant step in [Contributing](CONTRIBUTING.md).
 - For setup, tests and deployment, see the [development guide](docs/development.md).
 - For project terms, use the [glossary](GLOSSARY.md).
