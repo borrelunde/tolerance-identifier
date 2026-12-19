@@ -14,13 +14,13 @@ import {Iso286ToleranceGrade, Iso286ToleranceStandard} from "./Iso286ToleranceSt
 export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdentifier {
 
     /**
-     * Identifies the widest appropriate ISO 286-1:2010 international tolerance
-     * grade (IT grade) for a dimension with a tolerance.
+     * Finds the widest ISO 286 grade that fits the tolerance width.
      *
-     * @param dimensionWithTolerance the dimension with its associated tolerance
-     *                               to be identified.
-     * @returns the ISO 286 tolerance standard and the identified IT grade or
-     *          null if none applies.
+     * The nominal dimension selects the row in the table. Only the width
+     * of the tolerance zone affects the choice of grade within that row.
+     *
+     * @param dimensionWithTolerance the nominal dimension and its tolerance.
+     * @returns the matching grade from IT6 to IT10, or null if none fits.
      */
     identifyToleranceStandard(dimensionWithTolerance: DimensionWithTolerance): ToleranceStandard | null {
         const dimension: Dimension = dimensionWithTolerance.getDimension();
@@ -49,6 +49,13 @@ export class Iso286ToleranceStandardIdentifier implements ToleranceStandardIdent
         return null;
     }
 
+    /**
+     * Checks whether the tolerance is wide enough for the grade.
+     *
+     * @param tolerance the deviations specified for the dimension.
+     * @param requiredWidth the width of the grade under consideration.
+     * @returns true if the specified tolerance is wide enough for the grade.
+     */
     private isToleranceWideEnoughForGrade(tolerance: Tolerance, requiredWidth: ToleranceWidth): boolean {
         const toleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
         const actualWidthInMillimetres = toleranceWidth.getWidthInMillimetres();
