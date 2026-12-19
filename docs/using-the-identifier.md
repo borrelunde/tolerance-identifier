@@ -23,16 +23,32 @@ tolerances, radii, chamfer heights, fits or the position of a tolerance zone.
 
 ## Choose the input mode
 
-**Symmetric** applies the same tolerance in both directions. For a drawing
-marked **25 ±0.2 mm**, enter `25` for the nominal dimension and `0.2` for
-the tolerance magnitude. The permitted sizes run from 24.8 to 25.2 mm.
-The width is 0.4 mm, and the match is **ISO 2768-m** (medium).
+**Symmetric** applies the same magnitude in both directions. For
+**25 ±0.2 mm**, enter `25` for the nominal dimension and `0.2` for the
+tolerance magnitude. The width is twice that magnitude.
 
-**Deviations** lets you enter each signed offset separately. For a **12 mm**
-dimension with an upper deviation of **+0.018 mm** and a lower deviation
-of **0 mm**, enter `12`, `+0.018` and `0`. The permitted sizes run from
-12 to 12.018 mm. The calculator uses **12.009 ±0.009 mm** for the lookup.
-The width is 0.018 mm (18 µm), which matches **ISO 286 grade IT7**.
+**Deviations** lets you enter each signed offset separately. Enter the
+upper deviation first. For the second example enter `12`, `+0.018` and
+`0`. The calculator uses **12.009 ±0.009 mm** for the lookup. The width
+of 0.018 mm equals 18 µm.
+
+### Worked examples
+
+All dimensions, deviations, limits and widths in this table are in
+millimetres. Enter the value after ± in **Symmetric** mode or the two
+values separated by / in **Deviations** mode.
+
+| Nominal dimension | Magnitude or upper / lower | Minimum | Maximum | Width | Match |
+| --- | --- | --- | --- | --- | --- |
+| 25 | ±0.2 | 24.8 | 25.2 | 0.4 | ISO 2768-m |
+| 12 | +0.018 / 0 | 12 | 12.018 | 0.018 | ISO 286 grade IT7 |
+| 12 | +0.028 / +0.010 | 12.010 | 12.028 | 0.018 | ISO 286 grade IT7 |
+| 12 | +0.017999 / 0 | 12 | 12.017999 | 0.017999 | ISO 286 grade IT6 |
+| 25 | ±0.0001 | 24.9999 | 25.0001 | 0.0002 | No match |
+| 30 | +0.4 / 0 | 30 | 30.4 | 0.4 | ISO 2768-f |
+| 10 | +0.015 / 0 | 10 | 10.015 | 0.015 | ISO 286 grade IT6 |
+| 25 | ±0.21 | 24.79 | 25.21 | 0.42 | ISO 2768-m |
+| 25 | ±5 | 20 | 30 | 10 | ISO 2768-v |
 
 Both deviations can have the same sign. At 12 mm, +0.028 mm and
 +0.010 mm give a width of 0.018 mm and match IT7. With +0.017999 mm
