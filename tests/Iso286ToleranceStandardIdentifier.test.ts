@@ -637,7 +637,7 @@ describe('ISO 286-1 Tolerance Standard Identifier', () => {
         const lowerBoundMillimetres = dimensionRange.getLowerBound().getMillimetres();
         const upperBoundMillimetres = dimensionRange.getUpperBound().getMillimetres();
 
-        describe(`Nominal size range from ${lowerBoundMillimetres} mm up to and including ${upperBoundMillimetres} mm`, () => {
+        describe(`Nominal size range over ${lowerBoundMillimetres} mm up to ${upperBoundMillimetres} mm`, () => {
 
             // An indexed loop is used because the next tolerance grade is needed. It's easy to access it that way.
             for (let i = 0; i < toleranceGradesAndWidths.length; i++) {
