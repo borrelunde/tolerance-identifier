@@ -1,6 +1,7 @@
 import {Dimension} from "../Dimension";
 import {DimensionWithTolerance} from "../DimensionWithTolerance";
 import {SymmetricalTolerance} from "../SymmetricalTolerance";
+import {DeviationTolerance} from "../DeviationTolerance";
 import {Tolerance} from "../Tolerance";
 
 /**
@@ -32,6 +33,37 @@ export class DimensionInputParser {
         }
 
         const tolerance = SymmetricalTolerance.fromMillimetres(deviation);
+
+        return this.createValidatedMeasurement(dimension, tolerance);
+    }
+
+    /**
+     * Reads a nominal dimension and two signed deviations.
+     *
+     * Both deviations may lie on the same side of the nominal dimension.
+     *
+     * @param nominalDimension the nominal dimension in millimetres.
+     * @param upperDeviation the signed offset to the maximum size, in millimetres.
+     * @param lowerDeviation the signed offset to the minimum size, in millimetres.
+     * @throws InvalidDimensionInput if a field is invalid, the upper deviation
+     *                               does not exceed the lower deviation, or
+     *                               the size limits are invalid.
+     */
+    static parseDeviations(nominalDimension: string,
+                           upperDeviation: string,
+                           lowerDeviation: string): DimensionWithTolerance {
+        const dimension = this.parseNominalDimension(nominalDimension);
+        const upperInMillimetres = this.parseMillimetres(upperDeviation, "the upper deviation");
+        const lowerInMillimetres = this.parseMillimetres(lowerDeviation, "the lower deviation");
+
+        if (upperInMillimetres <= lowerInMillimetres) {
+            throw new InvalidDimensionInput("The upper deviation must exceed the lower deviation.");
+        }
+
+        const tolerance = DeviationTolerance.fromUpperAndLowerBoundsInMillimetres(
+            upperInMillimetres,
+            lowerInMillimetres
+        );
 
         return this.createValidatedMeasurement(dimension, tolerance);
     }
