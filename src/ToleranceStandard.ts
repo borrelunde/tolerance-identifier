@@ -1,6 +1,11 @@
 /**
- * Tolerance Standard is mostly a marker interface to represent standards such
- * as ISO 2768-1:1989 and ISO 286-1:2010.
+ * Represents a tolerance standard and the class or grade it specifies.
+ * For example, ISO 2768-1:1989 is the reference, ISO 2768-m is the
+ * designation and Medium is the classification.
  */
 export interface ToleranceStandard {
+    readonly reference: string;
+
+    getDesignation(): string;
+    getClassification(): string;
 }

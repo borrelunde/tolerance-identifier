@@ -11,6 +11,8 @@ export type Iso286ToleranceGrade = 'IT6' | 'IT7' | 'IT8' | 'IT9' | 'IT10';
  */
 export class Iso286ToleranceStandard implements ToleranceStandard {
 
+    readonly reference = "ISO 286-1:2010";
+
     /**
      * Private constructor to enforce the use of the static factory method.
      *
@@ -29,8 +31,16 @@ export class Iso286ToleranceStandard implements ToleranceStandard {
     static fromToleranceGrade(toleranceGrade: Iso286ToleranceGrade): Iso286ToleranceStandard {
         return new Iso286ToleranceStandard(toleranceGrade);
     }
-    
+
     getToleranceGrade(): Iso286ToleranceGrade {
+        return this.toleranceGrade;
+    }
+
+    getDesignation(): string {
+        return "ISO 286";
+    }
+
+    getClassification(): string {
         return this.toleranceGrade;
     }
 }
