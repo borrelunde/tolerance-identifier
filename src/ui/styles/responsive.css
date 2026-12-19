@@ -26,7 +26,7 @@
         padding-top: 24px;
     }
 
-    .bar, main {
+    .bar, nav, main {
         max-width: 600px;
     }
 
@@ -43,6 +43,10 @@
         display: none;
     }
 
+    nav {
+        gap: 16px;
+    }
+
     .bar {
         gap: 14px;
     }
@@ -56,6 +60,17 @@
     .brand {
         font-size: 1rem;
         gap: 6px;
+    }
+
+    nav {
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    nav a {
+        gap: 5px;
+        font-size: 0.8125rem;
+        padding-inline: 2px;
     }
 
     h1 {
