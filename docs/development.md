@@ -18,13 +18,23 @@ the browser.
 | Command | Purpose |
 | --- | --- |
 | `npm test` | Run the Jest test suite. |
-| `npm run build` | Check TypeScript, build the site in `dist/` and copy the license notices. |
+| `npm run build` | Type-check the app and Vite configuration, build the site in `dist/` and copy the license notices. |
+| `npm run verify-build` | Check the entry page, local asset paths and both license notices in the latest build. |
 | `npm run preview` | Serve the most recent production build locally. |
 
 ## Check the production build
 
-Run `npm run build`, then `npm run preview`. Open the address Vite prints,
-usually `http://localhost:4173/tolerance-identifier/`. The preview uses
+Run these commands in order. The [build checks](../scripts/verify-build.mjs)
+read the files in `dist/`, so rebuild after each change.
+
+```sh
+npm run build
+npm run verify-build
+npm run preview
+```
+
+Open the address Vite prints, usually
+`http://localhost:4173/tolerance-identifier/`. The preview uses
 the same path as GitHub Pages. The development server uses `/`.
 
 Switch themes and check that the sun and moon icons alternate. Try

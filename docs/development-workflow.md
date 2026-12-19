@@ -31,10 +31,11 @@ callers can migrate.
 
 Use Node.js 22.12 or later and npm. Run `npm ci` in a fresh checkout or
 after dependency changes. For code changes, run `npm test -- --runInBand`
-and `npm run build`. For changes to the site or its assets,
+and `npm run build`, then `npm run verify-build`. For changes to the site
+or its assets,
 [check the production build](development.md#check-the-production-build)
-under the GitHub Pages path. For documentation, verify links and examples against
-the branch. Describe any manual checks and any checks you could not run.
+under the GitHub Pages path. For documentation, verify links and examples
+against the branch. Describe any manual checks and any checks you could not run.
 
 Stage only the intended paths. Review `git diff --cached` and run
 `git diff --cached --check` before committing. Check `git status --short`
