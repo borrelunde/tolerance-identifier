@@ -6,6 +6,18 @@ import {ToleranceStandardIdentifierFactory} from "../ToleranceStandardIdentifier
 import {CalculatorController} from "./CalculatorController";
 import {elementById} from "./elementById";
 
+function setupThemeButton(): void {
+    const button = elementById("theme");
+    const icon = elementById<SVGUseElement>("theme-icon");
+
+    button.onclick = () => {
+        const darkMode = document.documentElement.classList.toggle("dark");
+
+        button.setAttribute("aria-pressed", String(darkMode));
+        icon.setAttribute("href", darkMode ? "/icons.svg#sun" : "/icons.svg#moon");
+    };
+}
+
 function setupCalculator(): void {
     const identifier = ToleranceStandardIdentifierFactory.createChainedIso2768AndIso286Identifier();
     const form = new DimensionForm();
@@ -54,3 +66,4 @@ function setupExampleMenu(calculator: CalculatorController, defaultExample: Dime
 }
 
 setupCalculator();
+setupThemeButton();

@@ -1,0 +1,92 @@
+@media (max-width: 980px) {
+    .workspace {
+        grid-template-columns: 42% 1fr;
+        gap: 16px;
+    }
+
+    .fields, .output {
+        padding: 18px;
+    }
+
+    dl div + div {
+        padding-left: 10px;
+    }
+
+    dd {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding-top: 24px;
+    }
+
+    .bar, main {
+        max-width: 600px;
+    }
+
+    .heading {
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .fields {
+        gap: 16px;
+    }
+
+    .source-link span {
+        display: none;
+    }
+
+    .bar {
+        gap: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bar {
+        min-height: 60px;
+    }
+
+    .brand {
+        font-size: 1rem;
+        gap: 6px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 0.9375rem;
+        gap: 6px;
+    }
+
+    .panel-header, .fields, .output {
+        padding-inline: 14px;
+    }
+
+    #bounds, dl {
+        grid-template-columns: 1fr;
+    }
+
+    dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    dl div + div {
+        border: 0;
+        padding: 4px 0 0;
+    }
+
+    .plain {
+        font-size: 0.75rem;
+    }
+}
