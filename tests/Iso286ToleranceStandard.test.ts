@@ -2,7 +2,7 @@ import {Iso286ToleranceGrade, Iso286ToleranceStandard} from "../src/Iso286Tolera
 
 describe('ISO 286  Tolerance Standard', () => {
 
-    test('Reports the edition, designation and classification for IT7', () => {
+    test('Reports the reference, designation and classification for IT7', () => {
         const standard = Iso286ToleranceStandard.fromToleranceGrade('IT7');
 
         expect(standard.reference).toBe('ISO 286-1:2010');

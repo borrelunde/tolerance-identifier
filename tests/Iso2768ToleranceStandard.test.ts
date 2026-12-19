@@ -2,7 +2,7 @@ import {Iso2768ToleranceClass, Iso2768ToleranceStandard} from "../src/Iso2768Tol
 
 describe('ISO 2768 Tolerance Standard', () => {
 
-    test('Reports the edition, designation and classification for m', () => {
+    test('Reports the reference, designation and classification for m', () => {
         const standard = Iso2768ToleranceStandard.fromToleranceClass('m');
 
         expect(standard.reference).toBe('ISO 2768-1:1989');
