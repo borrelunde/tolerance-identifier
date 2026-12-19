@@ -236,7 +236,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         // ISO 2768-v is not covered for this nominal size range.
     });
 
-    describe('Nominal size range from over 3 mm up to 6 mm', () => {
+    describe('Nominal size range over 3 mm up to 6 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -489,7 +489,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 6 mm up to 30 mm', () => {
+    describe('Nominal size range over 6 mm up to 30 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -742,7 +742,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 30 mm up to 120 mm', () => {
+    describe('Nominal size range over 30 mm up to 120 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -995,7 +995,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 120 mm up to 400 mm', () => {
+    describe('Nominal size range over 120 mm up to 400 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -1248,7 +1248,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 400 mm up to 1000 mm', () => {
+    describe('Nominal size range over 400 mm up to 1000 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -1501,7 +1501,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 1000 mm up to 2000 mm', () => {
+    describe('Nominal size range over 1000 mm up to 2000 mm', () => {
 
         describe('ISO 2768-f', () => {
 
@@ -1754,7 +1754,7 @@ describe('ISO 2768-1 Tolerance Standard Identifier', () => {
         });
     });
 
-    describe('Nominal size range from over 2000 mm up to 4000 mm', () => {
+    describe('Nominal size range over 2000 mm up to 4000 mm', () => {
 
         // ISO 2768-f is not covered for this nominal size range.
 
