@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The calculator now recenters asymmetric measurements before checking
+  both ISO tables. The result shows which nominal dimension it used.
+  For example, 30 mm with deviations of +0.4 mm and 0 mm becomes
+  30.2 ±0.2 mm and matches ISO 2768-f. The size limits stay the same.
 - **Breaking change** for callers of `ToleranceCoverageChecker`. Replace
   `isToleranceCovered(outer, inner)` with `covers(outer, inner)`. Keep the
   argument order. The inner tolerance must fit within the outer tolerance.

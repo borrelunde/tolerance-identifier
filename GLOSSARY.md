@@ -72,6 +72,11 @@ _Use “class” for ISO 2768 and “grade” for ISO 286 in calculator results.
 
 ## Matching and results
 
+**Recentered measurement** — A **symmetric tolerance** around the midpoint
+of the original **size limits**. For example, 12 mm with deviations of
++0.018 mm and 0 mm becomes 12.009 ±0.009 mm. The calculator uses this
+midpoint to select the row in each table.
+
 **Coverage** — The entered **size limits** contain the entire
 **tolerance zone** of an ISO 2768 class. At 25 mm, ±0.21 mm covers the medium
 class (±0.2 mm).

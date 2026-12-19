@@ -15,6 +15,8 @@ export class InvalidDimensionInput extends Error {}
  */
 export class DimensionInputParser {
 
+    static readonly maximumNominalDimension = 4000;
+
     /**
      * Reads a nominal dimension and a symmetric tolerance.
      *
@@ -92,8 +94,8 @@ export class DimensionInputParser {
     private static parseNominalDimension(input: string): Dimension {
         const size = this.parseMillimetres(input, "the nominal dimension");
 
-        if (size <= 0 || size > 4000) {
-            throw new InvalidDimensionInput("Enter a nominal dimension above 0 mm and up to 4000 mm.");
+        if (size <= 0 || size > this.maximumNominalDimension) {
+            throw new InvalidDimensionInput(`Enter a nominal dimension above 0 mm and up to ${this.maximumNominalDimension} mm.`);
         }
 
         return Dimension.fromMillimetres(size);

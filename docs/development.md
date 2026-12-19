@@ -84,8 +84,9 @@ calculation or action that failed.
 1. [main.ts](../src/ui/main.ts) connects the form, result panel and history.
 2. [DimensionInputParser](../src/ui/DimensionInputParser.ts) validates the
    inputs and creates a dimension with its tolerance.
-3. [CalculatorController](../src/ui/CalculatorController.ts) passes the
-   measurement to the identifier. The
+3. [CalculatorController](../src/ui/CalculatorController.ts)
+   [recenters asymmetric measurements](../src/ui/recenterMeasurement.ts)
+   for the lookup and keeps the original inputs for history. The
    [identifier factory](../src/ToleranceStandardIdentifierFactory.ts)
    sets the order in which the standards are checked.
 4. [FormattedResult](../src/ui/FormattedResult.ts) prepares the values
