@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Measurements expose the minimum and maximum permitted sizes.
+- Identified standards report their edition, designation and classification.
+
+### Changed
+
+- **Breaking change** for custom implementations of `ToleranceStandard`.
+  Replace empty marker objects with a readonly `reference` string for the
+  edition and two methods, `getDesignation()` and `getClassification()`,
+  that return strings. For example, ISO 2768-1:1989 class m returns
+  `ISO 2768-m` and `Medium`, respectively.
+
 ### Fixed
 
 - ISO 286 now recognises exact grade widths when conversion to millimetres
