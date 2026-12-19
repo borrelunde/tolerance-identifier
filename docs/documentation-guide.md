@@ -8,7 +8,7 @@ comment. A second paragraph can explain why a detail matters.
 
 Start with the name. Prefer `nominalDimension` to `dim` and
 `requiredWidthInMillimetres` to `width` when the unit matters. Use the
-same terms in the code, the comments and the tests.
+terms in the [glossary](../GLOSSARY.md) across code, comments and tests.
 
 - **Classes and interfaces** — Describe the concept or responsibility.
   Name the standard and edition when they determine the behaviour.
