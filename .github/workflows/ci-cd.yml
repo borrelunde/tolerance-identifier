@@ -9,7 +9,8 @@ on:
 permissions:
   contents: read
 
-# Keep successive builds of master in order through deployment.
+# Cancel outdated PR checks. On master, let the active run finish publishing
+# while the latest pending push waits to build and deploy.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -17,6 +18,7 @@ concurrency:
 jobs:
   run-tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout code
@@ -39,6 +41,9 @@ jobs:
       - name: Check types and build the website
         run: npm run build
 
+      - name: Verify the production build
+        run: npm run verify-build
+
       - name: Upload the production build
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
@@ -49,6 +54,7 @@ jobs:
     needs: run-tests
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
@@ -56,9 +62,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

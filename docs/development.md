@@ -47,18 +47,37 @@ if an image loads during development but disappears in the preview.
 
 ## Deploy to GitHub Pages
 
-The [GitHub Actions workflow](../.github/workflows/ci-cd.yml) runs the
-tests, checks types and builds the site for each pull request to `master`.
-Pull requests leave the published site unchanged.
+The [GitHub Actions workflow](../.github/workflows/ci-cd.yml) tests the
+code, checks types, builds the site and verifies the output for each pull
+request to `master`. Pull requests leave the published site unchanged.
 
 After a merge, the workflow repeats those checks on `master`. If they pass,
 it uploads `dist/` with both license notices. The deployment job publishes
 that same build to [GitHub Pages](https://borrelunde.github.io/tolerance-identifier/).
 Only that job has permission to publish.
 
-If the site misses an update, open **Actions** and check the run for the
-merge commit. If the deployment failed, check that **Settings → Pages →
-Build and deployment → Source** is set to **GitHub Actions**.
+Each job has ten minutes to finish. A new push to a pull request cancels
+outdated checks. On `master`, the active run finishes first. If several
+pushes arrive while it runs, only the latest stays in the queue.
+
+## Recover from a failed deployment
+
+Open **Actions** and find the run for the current tip of `master`.
+Check the first failed step. A skipped deployment is normal on a pull
+request or after a failed build.
+
+- **Temporary failure.** Choose **Re-run failed jobs**. If the build
+  artifact has expired, choose **Re-run all jobs** to rebuild it. Check
+  that the commit is still current first. A retry uses the original commit.
+- **Pages configuration error.** In **Settings → Pages**, check that the
+  source is **GitHub Actions**. The `github-pages` environment must allow
+  deployments from `master`.
+- **Broken release.** Open a pull request that fixes the problem or reverts
+  the faulty change. [Check the build](#check-the-production-build) before
+  merging. The merge triggers a fresh deployment.
+
+Once the deployment succeeds, open the published site and repeat the
+calculation or action that failed.
 
 ## Follow a calculation
 
