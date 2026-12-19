@@ -7,6 +7,20 @@ decimal point or comma. Choose **Identify tolerance** to see the result.
 See the [glossary](../GLOSSARY.md) for the difference between tolerance
 magnitude and width, and between a class and a grade.
 
+## Which measurements can I check?
+
+Enter a linear dimension above 0 mm and up to 4000 mm. For asymmetric
+deviations, use the [midpoint](#why-the-drawing-shows-a-different-nominal-dimension)
+to find the applicable row. Each upper endpoint is included.
+
+| Reference | Lookup dimension | Available matches |
+| --- | --- | --- |
+| [ISO 2768-1:1989](iso-2768-1-1989.md#linear-dimensions) | From 0.5 mm up to 4000 mm | f, m, c and v. Class v starts over 3 mm. Class f ends at 2000 mm. |
+| [ISO 286-1:2010](iso-286-1-2010.md#international-tolerance-grades) | Over 0 mm up to 3150 mm | IT6 through IT10. Above 500 mm only IT7 through IT10 are available. |
+
+The calculator checks linear dimensions only. It cannot identify angular
+tolerances, radii, chamfer heights, fits or the position of a tolerance zone.
+
 ## Choose the input mode
 
 **Symmetric** applies the same tolerance in both directions. For a drawing
@@ -19,6 +33,11 @@ dimension with an upper deviation of **+0.018 mm** and a lower deviation
 of **0 mm**, enter `12`, `+0.018` and `0`. The permitted sizes run from
 12 to 12.018 mm. The calculator uses **12.009 ±0.009 mm** for the lookup.
 The width is 0.018 mm (18 µm), which matches **ISO 286 grade IT7**.
+
+Both deviations can have the same sign. At 12 mm, +0.028 mm and
++0.010 mm give a width of 0.018 mm and match IT7. With +0.017999 mm
+and 0 mm the width falls just below IT7, so IT6 wins. Both midpoints
+fall in the row over 10 mm up to 18 mm in ISO 286-1:2010.
 
 If the deviations are asymmetric, switching to **Symmetric** leaves the
 tolerance blank. Halving the width without also changing the nominal
@@ -65,6 +84,9 @@ with the original limits and width and skips both lookups.
 
 ## How the identifier chooses a match
 
+The calculator gives general tolerances priority and checks grades for
+tighter measurements when no class fits. This order is a calculator rule.
+
 1. The identifier looks up the nominal dimension shown on the drawing in
    [ISO 2768-1](iso-2768-1-1989.md). It selects the widest class whose
    upper and lower deviations both fit within your limits.
@@ -78,6 +100,19 @@ The matching standard may allow less variation than your input.
 For example, **25 ±0.21 mm** still matches the medium class, which allows
 ±0.2 mm. For **25 ±5 mm**, the calculator selects the widest available
 class, very coarse (±1 mm).
+
+## Why did I get no match?
+
+If the form reports an input error, correct the
+[measurement](#choose-the-input-mode) and submit it again. For example,
+an upper deviation of 0 mm and a lower deviation of +0.01 mm reverse
+the size limits.
+
+**No match** means the measurement is valid. At **25 ±0.0001 mm**,
+the width is 0.0002 mm. Even class f needs ±0.1 mm and IT6 needs
+0.013 mm of width. Neither fits. Check the [available matches](#which-measurements-can-i-check)
+for gaps in the tables. **Outside supported range** means the midpoint
+exceeded 4000 mm and the calculator skipped both tables.
 
 ## Compare standards
 
