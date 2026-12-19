@@ -49,3 +49,10 @@ ISO 286 widths in micrometres. Each row includes its upper limit.
 “From” includes the lower limit and “Over” excludes it. A dash means
 that a class or grade is unavailable. Scroll a table sideways on narrow
 screens to see all columns.
+
+<details>
+<summary>See the reference tables</summary>
+
+![Standards page showing ISO 2768 deviations, the unavailable classes and the ISO 286 width headings](images/standards.png)
+
+</details>
