@@ -1,8 +1,4 @@
-/**
- * A tolerance width is the exact difference between the upper and lower bounds
- * of a tolerance. In the tolerance standard ISO 286, the tolerance values are
- * tolerance widths.
- */
+/** The upper deviation minus the lower deviation. ISO 286 specifies widths for each grade. */
 export class ToleranceWidth {
     /**
      * Creates a ToleranceWidth from a width in millimetres.

@@ -6,10 +6,7 @@ import {ToleranceWidth} from "./ToleranceWidth";
  */
 export class ToleranceConverter {
     /**
-     * Converts a tolerance to a tolerance width.
-     *
-     * @param tolerance the tolerance to convert.
-     * @returns the tolerance width from the tolerance's upper and lower bound.
+     * Calculates the tolerance width as the upper deviation minus the lower deviation.
      */
     public static convertToleranceToToleranceWidth(tolerance: Tolerance): ToleranceWidth {
         return ToleranceWidth.fromMillimetres(tolerance.getUpper() - tolerance.getLower());
