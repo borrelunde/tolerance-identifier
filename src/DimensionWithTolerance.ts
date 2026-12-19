@@ -2,7 +2,9 @@ import {Dimension} from "./Dimension";
 import {Tolerance} from "./Tolerance";
 
 /**
- * Represents a dimension with a tolerance associated with it.
+ * Represents a nominal dimension and its permitted deviations.
+ * Both deviations are signed. If both are negative, even the maximum
+ * size is smaller than the nominal dimension.
  */
 export class DimensionWithTolerance {
 
@@ -15,11 +17,10 @@ export class DimensionWithTolerance {
     }
 
     /**
-     * Static factory method for constructing a DimensionWithTolerance from a
-     * dimension and tolerance.
+     * Combines a nominal dimension with its permitted deviations.
      *
-     * @param dimension the dimension.
-     * @param tolerance the associated tolerance.
+     * @param dimension the nominal dimension before either deviation is applied.
+     * @param tolerance the permitted deviations from the nominal dimension.
      */
     static fromDimensionAndTolerance(dimension: Dimension, tolerance: Tolerance): DimensionWithTolerance {
         return new DimensionWithTolerance(dimension, tolerance);
@@ -31,5 +32,17 @@ export class DimensionWithTolerance {
 
     getTolerance(): Tolerance {
         return this.tolerance;
+    }
+
+    getMinimumSize(): Dimension {
+        const minimumSizeInMillimetres = this.dimension.getMillimetres() + this.tolerance.getLower();
+
+        return Dimension.fromMillimetres(minimumSizeInMillimetres);
+    }
+
+    getMaximumSize(): Dimension {
+        const maximumSizeInMillimetres = this.dimension.getMillimetres() + this.tolerance.getUpper();
+
+        return Dimension.fromMillimetres(maximumSizeInMillimetres);
     }
 }

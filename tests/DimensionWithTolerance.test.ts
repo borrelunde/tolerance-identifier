@@ -1,3 +1,4 @@
+import {DeviationTolerance} from "../src/DeviationTolerance";
 import {Dimension} from "../src/Dimension";
 import {SymmetricalTolerance} from "../src/SymmetricalTolerance";
 import {DimensionWithTolerance} from "../src/DimensionWithTolerance";
@@ -19,5 +20,14 @@ describe("Dimension With Tolerance", () => {
             const dimensionWithTolerance: DimensionWithTolerance = DimensionWithTolerance.fromDimensionAndTolerance(dimension, tolerance);
             expect(dimensionWithTolerance.getTolerance()).toBe(tolerance);
         });
+    });
+
+    test('Applies each signed deviation to the nominal dimension', () => {
+        const nominal = Dimension.fromMillimetres(20);
+        const tolerance = DeviationTolerance.fromUpperAndLowerBoundsInMillimetres(-0.1, -0.4);
+        const measurement = DimensionWithTolerance.fromDimensionAndTolerance(nominal, tolerance);
+
+        expect(measurement.getMinimumSize()).toEqual(Dimension.fromMillimetres(19.6));
+        expect(measurement.getMaximumSize()).toEqual(Dimension.fromMillimetres(19.9));
     });
 });
