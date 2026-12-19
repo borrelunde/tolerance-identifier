@@ -62,3 +62,10 @@ screens to see all columns.
 **History** keeps the last 20 calculations you submitted. Choose **Use again**
 to restore one. Loading an example or restoring a calculation leaves the list
 unchanged. **Clear history** removes all entries. Refreshing the page clears it.
+
+<details>
+<summary>See history on a phone</summary>
+
+![Three submitted calculations in newest-first order with Use again and Clear history controls](images/history.png)
+
+</details>
