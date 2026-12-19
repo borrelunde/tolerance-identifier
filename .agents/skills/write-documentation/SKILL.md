@@ -69,3 +69,6 @@ and see the simplest way to complete it first?
 Walk through the steps from the stated starting point. Can readers
 follow each action without guessing what happened between steps?
 Check commands, paths, links and expected results against the branch.
+After moving a section, check incoming links. Update screenshots and
+alternative text when a visible step or result changes. See the
+[maintenance guidance](../../../docs/documentation-guide.md#keep-instructions-and-images-current).
