@@ -107,3 +107,10 @@ example or restoring a calculation leaves the list unchanged.
 ![History shows the entered deviations and the recentered measurement together, with a Use again button](images/history.png)
 
 </details>
+
+## Switch themes
+
+The calculator follows your device's light or dark mode. Use the sun or
+moon button to choose a theme. Your browser remembers it across visits
+unless it blocks site storage. To follow your device again, clear the
+site's saved data and reload the page.

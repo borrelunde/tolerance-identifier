@@ -37,8 +37,13 @@ Open the address Vite prints, usually
 `http://localhost:4173/tolerance-identifier/`. The preview uses
 the same path as GitHub Pages. The development server uses `/`.
 
-Switch themes and check that the sun and moon icons alternate. Try
-25 ±0.2 mm, then 25 ±0.0001 mm. The check mark should change to an
+In a fresh browser profile, open the site in dark mode. Check that the
+page starts dark and shows the sun icon. Switch the system to light mode.
+The page should turn light and show the moon icon. Use the button to
+choose dark mode, then reload. The page should stay dark even when the
+system switches between themes.
+
+Try 25 ±0.2 mm, then 25 ±0.0001 mm. The check mark should change to an
 information icon when no standard fits. Open Standards and History,
 then return to Identifier.
 

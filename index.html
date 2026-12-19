@@ -6,6 +6,24 @@
     <meta name="description" content="Identify ISO 2768 classes and ISO 286 grades from a nominal dimension and tolerance.">
     <title>Tolerance Identifier</title>
     <link rel="icon" href="/mark.svg">
+    <script>
+        // Apply the theme before the stylesheet loads to avoid a flash of the wrong colours.
+        {
+            const root = document.documentElement;
+            try {
+                const saved = localStorage.getItem("tolerance-identifier.theme");
+                if (saved === "light" || saved === "dark") {
+                    root.dataset.theme = saved;
+                }
+            } catch {
+                // The browser may block access to storage.
+            }
+            const dark = root.dataset.theme
+                ? root.dataset.theme === "dark"
+                : matchMedia("(prefers-color-scheme: dark)").matches;
+            root.classList.toggle("dark", dark);
+        }
+    </script>
     <link rel="stylesheet" href="/src/ui/styles/index.css">
     <script type="module" src="/src/ui/main.ts"></script>
 </head>
