@@ -10,10 +10,12 @@ when the request includes that work.
 
 1. Compare the full branch diff with the request and any linked issue.
    Flag any requested work missing from the commits before publishing.
-2. Use the [title conventions](../../../docs/contributing/commits.md)
+2. Match prior verification results and review findings to the proposed
+   diff. Use [verify-change](../verify-change/SKILL.md) for missing or
+   outdated evidence. Include the results and any gaps in the PR.
+3. Use the [title conventions](../../../docs/contributing/commits.md)
    and fill the [PR template](../../../.github/pull_request_template.md).
-   Include evidence for the revision being submitted. Name any gaps.
-3. For a local draft, return the title and body. Push and publish only
+4. For a local draft, return the title and body. Push and publish only
    when asked to open a PR. If asked to open a draft on GitHub, keep
    it in draft status.
 
