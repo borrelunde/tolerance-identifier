@@ -8,19 +8,19 @@ describe('ToleranceConverter', () => {
 
     describe('When converting tolerance to tolerance width', () => {
 
-        test('Should convert positive symmetrical tolerance', () => {
+        test('Doubles the magnitude of a symmetric tolerance', () => {
             const tolerance: Tolerance = SymmetricalTolerance.fromMillimetres(0.1);
             const toleranceWidth: ToleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
             expect(toleranceWidth).toStrictEqual(ToleranceWidth.fromMillimetres(0.2));
         });
 
-        test('Should convert zero symmetrical tolerance', () => {
+        test('Returns zero width for a zero magnitude', () => {
             const tolerance: Tolerance = SymmetricalTolerance.fromMillimetres(0.0);
             const toleranceWidth: ToleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
             expect(toleranceWidth).toStrictEqual(ToleranceWidth.fromMillimetres(0.0));
         });
 
-        test('Should convert negative symmetrical tolerance', () => {
+        test('Uses the magnitude of a negative input', () => {
             const tolerance: Tolerance = SymmetricalTolerance.fromMillimetres(-0.1);
             const toleranceWidth: ToleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(tolerance);
             expect(toleranceWidth).toStrictEqual(ToleranceWidth.fromMillimetres(0.2));

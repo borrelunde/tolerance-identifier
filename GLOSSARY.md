@@ -33,8 +33,8 @@ the limits are 24.8 mm and 25.2 mm.
 **Tolerance zone** — The interval between the **size limits**, including
 both limits.
 
-**Symmetric tolerance** — A **tolerance** with equal **deviations** in
-opposite directions, written with ±.
+**Symmetric tolerance** — A **tolerance** whose **deviations** have equal
+magnitude and opposite signs. For ±0.2 mm they are +0.2 mm and −0.2 mm.
 
 **Asymmetric tolerance** — A **tolerance** whose **tolerance zone**
 is off-centre relative to the **nominal dimension**. For example, a 12 mm
