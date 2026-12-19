@@ -3,19 +3,22 @@
 This TypeScript calculator matches measurements to ISO tolerance classes
 and grades.
 
-Check the current state first. Continue on the relevant issue, branch or
-pull request. Reuse verification results while their inputs still match.
-When asked to follow the project workflow, use
-[contribute](.agents/skills/contribute/SKILL.md).
+Check the working tree, current branch and any related issue or pull
+request. Continue existing work at the first unfinished step in the
+[contribution workflow](CONTRIBUTING.md#workflow).
+When asked to follow the project workflow, use the
+[contribute](.agents/skills/contribute/SKILL.md) skill.
 
-- For contributions, follow the relevant step in [Contributing](CONTRIBUTING.md).
 - For new code and refactoring, follow the [coding standard](docs/coding-standard.md)
   and [calculator conventions](docs/development.md#apply-the-coding-standard).
 - For setup, tests and deployment, see the [development guide](docs/development.md).
-- For project terms, use the [glossary](GLOSSARY.md).
-- For code comments and examples, see the [documentation guide](docs/documentation-guide.md).
-- For design trade-offs, check [architectural decisions](docs/decisions/).
+- Use the [glossary](GLOSSARY.md) for project terms.
+- For comments and worked examples, follow the [documentation guide](docs/documentation-guide.md).
+- For design trade-offs, check the [architectural decisions](docs/decisions/README.md).
 
-When changing a calculation, verify a worked example against the relevant
-[ISO 2768-1](docs/iso-2768-1-1989.md) or [ISO 286-1](docs/iso-286-1-2010.md)
-table.
+Follow the [verification guide](docs/contributing/verification.md).
+Reuse results when the inputs and conditions still match.
+
+When changing a calculation, verify a worked example against the
+[ISO 2768-1:1989 class table](docs/iso-2768-1-1989.md#linear-dimensions)
+or the [ISO 286-1:2010 grade table](docs/iso-286-1-2010.md#international-tolerance-grades).
