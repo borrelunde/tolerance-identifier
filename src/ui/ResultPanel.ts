@@ -28,7 +28,10 @@ export class ResultPanel {
         this.title.textContent = "Identification result";
         this.showStandard(result);
 
-        elementById("dimension-label").textContent = result.dimensionLabel;
+        elementById("recentering").hidden = result.recenteredLabel === null;
+        elementById("recentered-measurement").textContent = result.recenteredLabel ?? "";
+        elementById("original-measurement").textContent = result.dimensionLabel;
+        elementById("dimension-label").textContent = result.recenteredLabel ?? result.dimensionLabel;
         elementById("minimum-size").textContent = result.minimumSize;
         elementById("maximum-size").textContent = result.maximumSize;
         elementById("tolerance-width").textContent = result.toleranceWidth;

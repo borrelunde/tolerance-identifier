@@ -159,6 +159,18 @@
 
                     <p id="description"></p>
 
+                    <div id="recentering" hidden>
+                        <svg aria-hidden="true"><use href="/icons.svg#info"/></svg>
+                        <div>
+                            <strong>Recentered measurement</strong>
+                            <p>
+                                The dimension is being treated as <strong id="recentered-measurement"></strong>
+                                instead of <strong id="original-measurement"></strong>.
+                                Both have the same size limits.
+                            </p>
+                        </div>
+                    </div>
+
                     <figure>
                         <figcaption id="dimension-label"></figcaption>
                         <img src="/dimension.svg" alt="Overall length of a stepped shaft">
@@ -190,6 +202,12 @@
                 How the identifier works
                 <svg aria-hidden="true"><use href="/icons.svg#down"/></svg>
             </summary>
+
+            <p>
+                For asymmetric deviations, the identifier uses the midpoint of the
+                size limits as the nominal dimension and half the width as the
+                tolerance magnitude. This can change the table row in either standard.
+            </p>
 
             <p>
                 The identifier checks ISO 2768 first. It chooses the widest class

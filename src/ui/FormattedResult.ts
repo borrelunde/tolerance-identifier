@@ -1,6 +1,7 @@
 import {DimensionWithTolerance} from "../DimensionWithTolerance";
 import {SymmetricalTolerance} from "../SymmetricalTolerance";
 import {ToleranceConverter} from "../ToleranceConverter";
+import {DimensionInputParser} from "./DimensionInputParser";
 import {ToleranceStandard} from "../ToleranceStandard";
 
 /**
@@ -14,7 +15,13 @@ export class FormattedResult {
         useGrouping: false
     });
 
+    private static readonly labelNumber = new Intl.NumberFormat("en", {
+        maximumFractionDigits: 7,
+        useGrouping: false
+    });
+
     readonly dimensionLabel: string;
+    readonly recenteredLabel: string | null;
     readonly minimumSize: string;
     readonly maximumSize: string;
     readonly toleranceWidth: string;
@@ -31,16 +38,28 @@ export class FormattedResult {
      * matching standard may allow less variation.
      *
      * @param measurement the nominal dimension and its permitted deviations.
-     * @param standard the identified tolerance standard, or null if none fits.
+     * @param standard the match, null if none fits, or "out-of-range" if lookup was skipped.
+     * @param recentered the symmetric equivalent when the nominal dimension changes.
      */
-    constructor(measurement: DimensionWithTolerance, standard: ToleranceStandard | null) {
+    constructor(measurement: DimensionWithTolerance,
+                standard: ToleranceStandard | null | "out-of-range",
+                recentered: DimensionWithTolerance | null = null) {
         const toleranceWidth = ToleranceConverter.convertToleranceToToleranceWidth(measurement.getTolerance());
         const millimetreFormat = FormattedResult.millimetres;
 
         this.dimensionLabel = this.formatDimension(measurement);
+        this.recenteredLabel = recentered ? this.formatDimension(recentered) : null;
         this.minimumSize = millimetreFormat.format(measurement.getMinimumSize().getMillimetres());
         this.maximumSize = millimetreFormat.format(measurement.getMaximumSize().getMillimetres());
         this.toleranceWidth = millimetreFormat.format(toleranceWidth.getWidthInMillimetres());
+
+        if (standard === "out-of-range") {
+            this.hasMatch = false;
+            this.standardName = "Outside supported range";
+            this.classOrGrade = "";
+            this.description = `The recentered nominal dimension exceeds ${DimensionInputParser.maximumNominalDimension} mm.`;
+            return;
+        }
 
         this.hasMatch = standard !== null;
 
@@ -52,11 +71,11 @@ export class FormattedResult {
     }
 
     getSummary(): string {
-        if (!this.hasMatch) {
-            return `${this.dimensionLabel} · ${this.standardName}`;
-        }
+        const measurement = this.recenteredLabel
+            ? `${this.dimensionLabel} → ${this.recenteredLabel}`
+            : this.dimensionLabel;
 
-        return `${this.dimensionLabel} · ${this.standardName} · ${this.classOrGrade}`;
+        return [measurement, this.standardName, this.classOrGrade].filter(Boolean).join(" · ");
     }
 
     getClipboardText(): string {
@@ -69,11 +88,12 @@ export class FormattedResult {
     }
 
     private formatDimension(measurement: DimensionWithTolerance): string {
-        const nominalDimension = measurement.getDimension().getMillimetres();
+        const format = FormattedResult.labelNumber.format;
+        const nominalDimension = format(measurement.getDimension().getMillimetres());
         const tolerance = measurement.getTolerance();
 
         if (tolerance instanceof SymmetricalTolerance) {
-            return `${nominalDimension} ±${tolerance.getUpper()} mm`;
+            return `${nominalDimension} ±${format(tolerance.getUpper())} mm`;
         }
 
         const upperDeviation = this.formatDeviation(tolerance.getUpper());
