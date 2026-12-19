@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- [Tolerance Identifier](https://borrelunde.github.io/tolerance-identifier/)
+  is available on GitHub Pages. Each successful build of `master` updates the site.
 - A browser calculator for symmetric tolerances and signed deviations, with
   examples, size limits, copyable results and light and dark themes.
 - Reference tables for ISO 2768 deviations and ISO 286 tolerance widths.

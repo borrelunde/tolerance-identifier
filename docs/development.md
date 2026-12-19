@@ -32,6 +32,24 @@ Switch themes and check that the sun and moon icons alternate. Try
 information icon when no standard fits. Open Standards and History,
 then return to Identifier.
 
+See [How asset paths work](getting-started-with-vite.md#how-asset-paths-work)
+if an image loads during development but disappears in the preview.
+
+## Deploy to GitHub Pages
+
+The [GitHub Actions workflow](../.github/workflows/ci-cd.yml) runs the
+tests, checks types and builds the site for each pull request to `master`.
+Pull requests leave the published site unchanged.
+
+After a merge, the workflow repeats those checks on `master`. If they pass,
+it uploads `dist/` with both license notices. The deployment job publishes
+that same build to [GitHub Pages](https://borrelunde.github.io/tolerance-identifier/).
+Only that job has permission to publish.
+
+If the site misses an update, open **Actions** and check the run for the
+merge commit. If the deployment failed, check that **Settings → Pages →
+Build and deployment → Source** is set to **GitHub Actions**.
+
 ## Follow a calculation
 
 1. [main.ts](../src/ui/main.ts) connects the form, result panel and history.
