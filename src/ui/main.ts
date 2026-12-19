@@ -4,6 +4,7 @@ import {DimensionForm} from "./DimensionForm";
 import {ResultPanel} from "./ResultPanel";
 import {ToleranceStandardIdentifierFactory} from "../ToleranceStandardIdentifierFactory";
 import {CalculatorController} from "./CalculatorController";
+import {StandardsReference} from "./StandardsReference";
 import {elementById} from "./elementById";
 
 function setupThemeButton(): void {
@@ -66,4 +67,5 @@ function setupExampleMenu(calculator: CalculatorController, defaultExample: Dime
 }
 
 setupCalculator();
+new StandardsReference().render();
 setupThemeButton();
