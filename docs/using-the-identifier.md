@@ -1,9 +1,9 @@
 # Using the identifier
 
 Enter the nominal dimension and tolerance in millimetres. You can use a
-decimal point or comma. Use up to six decimal places.
+decimal point or comma. Choose **Identify tolerance** to see the result.
 
-## Measurement inputs
+## Choose the input mode
 
 **Symmetric** applies the same tolerance in both directions. For a drawing
 marked **25 ±0.2 mm**, enter `25` for the nominal dimension and `0.2` for
@@ -16,9 +16,16 @@ of **0 mm**, enter `12`, `+0.018` and `0`. The permitted sizes run from
 12 to 12.018 mm. The width is 0.018 mm (18 µm), which matches **ISO 286
 grade IT7**.
 
-The nominal dimension must be positive and at most 4000 mm. Use a positive
-symmetric tolerance or an upper deviation greater than the lower one.
-The minimum size cannot be negative.
+If the deviations are asymmetric, switching to **Symmetric** leaves the
+tolerance blank. Entering half the width would shift the permitted limits.
+
+The nominal dimension must be positive and at most 4000 mm. Use up to six
+decimal places. The upper deviation must exceed the lower one, and the
+minimum size cannot be negative.
+
+**Load example** previews a measurement. **Reset** restores 25 ±0.2 mm.
+**Copy result** copies the displayed measurement, match, limits and width.
+After editing, submit again to update the previous result.
 
 ## How the identifier chooses a match
 
@@ -29,8 +36,8 @@ The minimum size cannot be negative.
    through IT6. It selects the widest grade that fits the difference
    between your two deviations. A grade describes only the width of the
    tolerance zone.
-3. If neither table has a match, the result still includes your size limits.
+3. If neither table has a match, the calculator still shows your size limits.
 
-The sizes reflect your input. The matching standard may allow
+The drawing and sizes reflect your input. The matching standard may allow
 less variation. For example, **25 ±0.21 mm** still matches the medium
 class, which allows ±0.2 mm.
