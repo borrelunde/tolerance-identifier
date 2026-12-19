@@ -26,6 +26,7 @@ result depends on a table.
 ## Project guides
 
 - [Run, test and build the project](docs/development.md)
+- [Follow the coding standard when adding or refactoring code](docs/coding-standard.md)
 - [Write and maintain documentation](docs/documentation-guide.md)
 - [Record architectural decisions](docs/decisions/README.md)
 - [Update the changelog](CHANGELOG.md#unreleased)
