@@ -137,7 +137,7 @@ main {
     padding: 40px 0 64px;
 }
 
-.heading, .panel-header {
+.heading, .panel-header, #history-list li {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -153,7 +153,7 @@ h1 + p {
     margin-top: 4px;
 }
 
-.panel, details {
+.panel, details, #history-list {
     min-width: 0;
     border: 1px solid var(--border);
     border-radius: 8px;

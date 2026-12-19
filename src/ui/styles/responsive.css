@@ -104,4 +104,8 @@
     .plain {
         font-size: 0.75rem;
     }
+
+    #history-list li {
+        flex-wrap: wrap;
+    }
 }

@@ -9,17 +9,19 @@ describe('CalculatorController', () => {
 
     const form = {show: jest.fn()};
     const panel = {show: jest.fn(), scrollIntoView: jest.fn()};
-    const calculator = new CalculatorController(identifier, form, panel);
+    const history = {add: jest.fn()};
+    const calculator = new CalculatorController(identifier, form, panel, history);
 
     beforeEach(() => {
         jest.clearAllMocks();
     });
 
-    test('An example fills the form and shows a result', () => {
+    test('An example fills the form and shows a result without changing history', () => {
         calculator.preview(measurement);
 
         expect(form.show).toHaveBeenCalledWith(measurement);
         expect(panel.show).toHaveBeenCalledWith(expect.objectContaining({standardName: "ISO 2768-m"}));
+        expect(history.add).not.toHaveBeenCalled();
     });
 
     test('Submitting displays the result and scrolls it into view', () => {
