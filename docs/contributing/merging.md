@@ -21,9 +21,12 @@ instructions.
 
 - [Delete the finished branch](branches.md#delete-finished-branches)
   locally and on GitHub.
-- Check that resolved issues have closed. Record any follow-up work
-  separately.
 - Check the [deployment](../development.md#deploy-to-github-pages) in
   **Actions**. Verify any visible change on the published site.
+- [Update the issue checklist](verification.md#update-the-issue-checklist)
+  for any criteria verified after the merge. Confirm that each verified
+  criterion is ticked even if GitHub closed the issue automatically.
+- Check that resolved issues have closed. Record any follow-up work
+  separately.
 
 [Back to the contribution workflow](../../CONTRIBUTING.md#workflow)

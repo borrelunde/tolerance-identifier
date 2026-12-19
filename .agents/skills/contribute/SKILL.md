@@ -14,7 +14,7 @@ and test results cover.
 
 Continue on the open PR for this change. After a failed check, inspect
 the failure and resume from the affected step. If the PR has merged,
-check cleanup and deployment.
+check cleanup, deployment and the [linked issue checklists](../../../docs/contributing/verification.md#update-the-issue-checklist).
 
 Use only the skills needed for the remaining work.
 

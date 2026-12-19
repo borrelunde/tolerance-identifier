@@ -23,8 +23,11 @@ When authorised to merge, follow these steps.
    the PR before retrying or cleaning up.
 4. Follow the [branch cleanup guide](../../../docs/contributing/branches.md#delete-finished-branches).
    Preserve any local edits or branch tips beyond the merged work.
-   Check linked issues and the [deployment](../../../docs/development.md#deploy-to-github-pages)
-   for the merged revision.
+5. Follow the [deployment](../../../docs/development.md#deploy-to-github-pages)
+   of the merged revision through completion. Verify any visible changes.
+6. [Update the checklist](../../../docs/contributing/verification.md#update-the-issue-checklist)
+   on each linked issue, including automatically closed issues. Tick any
+   missed or newly verified criteria and confirm the saved state.
 
-Follow the deployment through completion. Report the merge commit,
-branch cleanup, issue status and deployment result.
+Report the merge commit, branch cleanup, issue status, any outstanding
+checklist items and the deployment result.
