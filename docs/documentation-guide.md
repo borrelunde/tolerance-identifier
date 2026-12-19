@@ -84,6 +84,7 @@ Use a short `//` comment beside a decision whose reason may be easy to miss.
 Keep the [README](../README.md) high-level. Describe the tool, give a
 short example and link to the relevant guides.
 
+- Put setup, build and project structure in the [development guide](development.md).
 - Keep detailed standard references in their own files under `docs/`.
 
 Link to the relevant guide when a method would otherwise need a lengthy
