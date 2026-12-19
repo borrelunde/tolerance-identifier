@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 144" fill="none">
+    <defs>
+        <linearGradient id="steel" x2="0" y2="1">
+            <stop stop-color="#b0d3fa"/>
+            <stop offset=".12" stop-color="#d9ebff"/>
+            <stop offset=".26" stop-color="#f0f8ff"/>
+            <stop offset=".45" stop-color="#daecff"/>
+            <stop offset=".72" stop-color="#b1d3f7"/>
+            <stop offset=".9" stop-color="#93beef"/>
+            <stop offset="1" stop-color="#cbdef8"/>
+        </linearGradient>
+        <linearGradient id="edge">
+            <stop stop-color="#4b90dd" stop-opacity=".44"/>
+            <stop offset="1" stop-color="#4b90dd" stop-opacity="0"/>
+        </linearGradient>
+        <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M1 0v4" stroke="#538fce" stroke-opacity=".13"/>
+        </pattern>
+    </defs>
+    <g stroke="#0969da">
+        <path d="M44 68V9m412 59V9M44 18h206m0 0h206"/>
+        <path d="m45 18 12-3v6Zm410 0-12-3v6Z" fill="#0969da"/>
+    </g>
+    <g stroke="#286cb9" stroke-width="1.35" stroke-linejoin="round" fill="url(#steel)">
+        <path d="m44 72 6-6h400l6 6v42l-6 6H50l-6-6Z"/>
+        <path d="M50 66v54m400-54v54"/>
+        <path d="M114 56h272v74H114Z"/>
+        <path d="m146 52 5-5h198l5 5v82l-5 5H151l-5-5Z"/>
+        <path d="M151 47v92m198-92v92"/>
+        <path d="M98 66v54m6-54v54m292-54v54m6-54v54"/>
+    </g>
+    <path fill="url(#edge)" d="M114 57h24v72h-24Zm240 0h24v72h-24Zm32 10h10v52h-10ZM104 67h10v52h-10Z"/>
+    <path fill="url(#lines)" d="M151 48h198v90H151Z"/>
+    <path d="M15 93h470" stroke="#1a5ca7" stroke-dasharray="22 5 3 5"/>
+</svg>
