@@ -23,7 +23,7 @@ the browser.
 
 ## Follow a calculation
 
-1. [main.ts](../src/ui/main.ts) connects the form and result panel.
+1. [main.ts](../src/ui/main.ts) connects the form, result panel and history.
 2. [DimensionInputParser](../src/ui/DimensionInputParser.ts) validates the
    inputs and creates a dimension with its tolerance.
 3. [CalculatorController](../src/ui/CalculatorController.ts) passes the
@@ -31,7 +31,7 @@ the browser.
    [identifier factory](../src/ToleranceStandardIdentifierFactory.ts)
    sets the order in which the standards are checked.
 4. [FormattedResult](../src/ui/FormattedResult.ts) prepares the values
-   for the result panel and clipboard.
+   for the result panel, history and clipboard.
 
 See [Using the identifier](using-the-identifier.md) for worked examples
 and the matching rules.

@@ -56,3 +56,9 @@ screens to see all columns.
 ![Standards page showing ISO 2768 deviations, the unavailable classes and the ISO 286 width headings](images/standards.png)
 
 </details>
+
+## Reuse a calculation
+
+**History** keeps the last 20 calculations you submitted. Choose **Use again**
+to restore one. Loading an example or restoring a calculation leaves the list
+unchanged. **Clear history** removes all entries. Refreshing the page clears it.
