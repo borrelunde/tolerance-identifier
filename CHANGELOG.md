@@ -18,7 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Measurements expose the minimum and maximum permitted sizes.
 - A drawing title block in the footer shows the revision, layout and sheet number.
   Its dimension line measures the content width in pixels. Each ISO reference
-  links to its table on the Standards page.
+  links to its table on the Standards page. The MIT License and GitHub links
+  open in new tabs so you can keep your measurements and history.
 - Identified standards report their full reference, designation and classification.
 
 ### Changed

@@ -45,6 +45,17 @@ test("The entry page links to the built script, stylesheet and local assets", ()
     }
 });
 
+test("GitHub links announce a new tab and leave the calculator open", () => {
+    const html = readOutput("index.html");
+    const links = html.match(/<a\s[^>]*\bhref=["']https:\/\/github\.com\/[^>]*>/gi);
+    assert.ok(links, "Missing GitHub links");
+    for (const link of links) {
+        assert.match(link, /\starget=["']_blank["']/);
+        assert.match(link, /\srel=["']noopener["']/);
+        assert.match(link, /\saria-label=["'][^"']*opens in a new tab/i);
+    }
+});
+
 test("Stylesheets refer to published assets", () => {
     for (const source of files) {
         if (!source.endsWith(".css")) continue;
