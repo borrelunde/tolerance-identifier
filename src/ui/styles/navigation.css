@@ -31,10 +31,6 @@ header a {
     gap: 10px;
 }
 
-.dark .brand img {
-    filter: invert(1);
-}
-
 .source-link {
     font-weight: var(--weight-medium);
 }
