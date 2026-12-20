@@ -1,4 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-    <path fill="#1f2328" d="M16 1.6a4 4 0 0 1 4 0l12 7a4 4 0 0 1 2 3.4v12a4 4 0 0 1-2 3.4l-12 7a4 4 0 0 1-4 0l-12-7A4 4 0 0 1 2 24V12a4 4 0 0 1 2-3.4Z"/>
-    <path stroke="white" stroke-width="3" stroke-linecap="round" d="M18 9v11m-6-5.5h12M12 25h12"/>
+    <style>
+        svg { color: #202226; }
+        @media (prefers-color-scheme: dark) {
+            svg { color: #e7e7e7; }
+        }
+    </style>
+    <defs>
+        <path id="slot" d="M3 13H12V27H24V13H33V33H3Z"/>
+        <clipPath id="section">
+            <use href="#slot"/>
+        </clipPath>
+    </defs>
+    <path fill="currentColor" d="M3 3H33V11H22V25H14V11H3Z"/>
+    <g clip-path="url(#section)" fill="none" stroke="currentColor">
+        <use href="#slot" stroke-width="2.5"/>
+        <path stroke-width="1.45" d="M-17.5 34l22-22M-12 34l22-22M-6.5 34l22-22M-1 34l22-22
+            M4.5 34l22-22M10 34l22-22M15.5 34l22-22M21 34l22-22M26.5 34l22-22"/>
+    </g>
 </svg>
