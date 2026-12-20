@@ -1,0 +1,142 @@
+footer {
+    padding-bottom: 28px;
+    --monospace: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+#dimension-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font: 0.8125rem/1.5 var(--monospace);
+}
+
+.dimension-end {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    height: 21px;
+    border-left: 1px solid;
+}
+
+.dimension-end::before {
+    content: "";
+    border-block: 3.5px solid transparent;
+    border-right: 13px solid;
+}
+
+.dimension-end::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid;
+}
+
+.dimension-end:last-child {
+    transform: scaleX(-1);
+}
+
+.title-block {
+    display: grid;
+    grid-template-columns: 1.65fr 1.4fr 1fr .75fr;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--subtle);
+    overflow-wrap: anywhere;
+}
+
+.title-block section {
+    padding: 13px 20px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-block section + section {
+    border-left: 1px solid var(--border);
+}
+
+.title-block h2 {
+    margin-bottom: 5px;
+    font-size: 0.6875rem;
+    font-weight: var(--weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+}
+
+.title-block strong {
+    font-size: 1.0625rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -.3px;
+}
+
+.title-block p {
+    font: 0.75rem/1.65 var(--monospace);
+}
+
+footer a {
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.title-block a {
+    align-self: flex-start;
+    font: 0.8125rem/1.65 var(--monospace);
+}
+
+.desktop, .tablet, .mobile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    font-weight: var(--weight-semibold);
+}
+
+.tablet, .mobile {
+    display: none;
+}
+
+.title-block svg {
+    width: 28px;
+    height: 30px;
+    color: var(--muted);
+    stroke-width: 1.4;
+}
+
+.sheet {
+    margin-block: auto;
+    color: var(--muted);
+    font: 1.0625rem/1.65 var(--monospace);
+}
+
+#current-sheet {
+    color: var(--text);
+    font-weight: var(--weight-semibold);
+}
+
+.credits, .credits div, .credits a {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.credits {
+    margin-top: 17px;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 0.75rem;
+}
+
+.credits a {
+    gap: 5px;
+    color: inherit;
+}
+
+.credits svg {
+    width: 13px;
+    height: 13px;
+}

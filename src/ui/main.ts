@@ -8,33 +8,7 @@ import {CalculatorController} from "./CalculatorController";
 import {StandardsReference} from "./StandardsReference";
 import {elementById} from "./elementById";
 import {setupThemeButton} from "./setupThemeButton";
-
-/**
- * Displays the page named in the URL fragment.
- *
- * An empty or unknown fragment opens the identifier.
- */
-function showCurrentPage(): void {
-    const links = document.querySelectorAll<HTMLAnchorElement>("nav a");
-    const pages = document.querySelectorAll<HTMLElement>("main > section");
-    const requestedPage = window.location.hash.slice(1);
-    const pageExists = Array.from(pages).some(page => page.id === requestedPage);
-    const currentPage = pageExists ? requestedPage : "identifier";
-
-    pages.forEach(page => {
-        page.hidden = page.id !== currentPage;
-    });
-
-    links.forEach(link => {
-        if (link.hash === "#" + currentPage) {
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-    });
-
-    window.scrollTo(0, 0);
-}
+import {showCurrentPage} from "./showCurrentPage";
 
 function setupCalculator(): void {
     const identifier = ToleranceStandardIdentifierFactory.createChainedIso2768AndIso286Identifier();
@@ -87,6 +61,14 @@ function setupExampleMenu(calculator: CalculatorController, defaultExample: Dime
 setupCalculator();
 new StandardsReference().render();
 setupThemeButton();
+
+const dimensionLine = elementById("dimension-line");
+const contentWidth = elementById("content-width");
+new ResizeObserver(([entry]) => {
+    const widthInPixels = Math.round(entry.contentRect.width);
+    contentWidth.textContent = widthInPixels + " px";
+    dimensionLine.setAttribute("aria-label", `Content width: ${widthInPixels} pixels`);
+}).observe(dimensionLine);
 
 window.addEventListener("hashchange", showCurrentPage);
 showCurrentPage();

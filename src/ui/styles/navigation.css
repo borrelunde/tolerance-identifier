@@ -3,7 +3,7 @@ header {
     border-bottom: 1px solid var(--border);
 }
 
-.bar, nav, main {
+.bar, nav, main, footer {
     width: min(1080px, 92%);
     margin: auto;
 }

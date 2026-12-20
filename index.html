@@ -250,7 +250,7 @@
         <p>Each range includes its upper limit. A dash means the class or grade is unavailable.</p>
 
         <section class="panel">
-            <h2 id="general-tolerances-heading">ISO 2768-1:1989 · Linear deviations (mm)</h2>
+            <h2 id="general-tolerances-heading" tabindex="-1">ISO 2768-1:1989 · Linear deviations (mm)</h2>
 
             <div class="scroll">
                 <table aria-labelledby="general-tolerances-heading">
@@ -269,7 +269,7 @@
         </section>
 
         <section class="panel">
-            <h2 id="tolerance-grades-heading">ISO 286-1:2010 · Tolerance widths (µm)</h2>
+            <h2 id="tolerance-grades-heading" tabindex="-1">ISO 286-1:2010 · Tolerance widths (µm)</h2>
 
             <div class="scroll">
                 <table aria-labelledby="tolerance-grades-heading">
@@ -306,5 +306,52 @@
         <ol id="history-list"></ol>
     </section>
 </main>
+
+<footer>
+    <div id="dimension-line" role="img">
+        <span class="dimension-end"></span>
+        <span id="content-width"></span>
+        <span class="dimension-end"></span>
+    </div>
+
+    <div class="title-block">
+        <section>
+            <h2>Title</h2>
+            <strong>Tolerance Identifier</strong>
+            <p>Rev. Unreleased</p>
+        </section>
+
+        <section>
+            <h2>Reference standards</h2>
+            <a href="#general-tolerances-heading">ISO 2768-1:1989</a>
+            <a href="#tolerance-grades-heading">ISO 286-1:2010</a>
+        </section>
+
+        <section>
+            <h2>Format</h2>
+            <span class="desktop"><svg aria-hidden="true"><use href="/icons.svg#desktop"/></svg>Desktop</span>
+            <span class="tablet"><svg aria-hidden="true"><use href="/icons.svg#tablet"/></svg>Tablet</span>
+            <span class="mobile"><svg aria-hidden="true"><use href="/icons.svg#mobile"/></svg>Mobile</span>
+        </section>
+
+        <section>
+            <h2>Sheet</h2>
+            <div class="sheet"><b id="current-sheet"></b> / <span id="sheet-count"></span></div>
+        </section>
+    </div>
+
+    <div class="credits">
+        <span>© Børre A. Opedal Lunde</span>
+        <div>
+            <a href="https://github.com/borrelunde/tolerance-identifier/blob/master/LICENSE"
+               target="_blank" rel="noopener" aria-label="MIT License (opens in a new tab)">MIT License</a>
+            <a href="https://github.com/borrelunde/tolerance-identifier"
+               target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)">
+                GitHub
+                <svg aria-hidden="true"><use href="/icons.svg#external"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reference tables for ISO 2768 deviations and ISO 286 tolerance widths.
 - In-memory history for the last 20 submissions, with restore and clear controls.
 - Measurements expose the minimum and maximum permitted sizes.
+- A drawing title block in the footer shows the revision, layout and sheet number.
+  The dimension line shows the content width in pixels. Screen readers
+  can announce the same measurement.
+  Each ISO reference links to its table on the Standards page. The MIT License
+  and GitHub links open in new tabs so you can keep your measurements and history.
 - Identified standards report their full reference, designation and classification.
 
 ### Changed
