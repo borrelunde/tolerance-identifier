@@ -1,4 +1,4 @@
-# <img src="public/mark.svg" width="40" height="40" align="middle" alt=""> Tolerance Identifier
+# <picture><img src="public/mark.svg" width="40" height="40" align="absmiddle" hspace="5" alt=""></picture>Tolerance Identifier
 
 Find the ISO tolerance class or grade that fits a linear dimension.
 The calculator supports ISO 2768-1 and ISO 286-1.
