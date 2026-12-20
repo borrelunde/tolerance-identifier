@@ -54,4 +54,23 @@
     <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M4 12h16m-7-7 7 7-7 7"/>
     </symbol>
+
+    <symbol id="desktop" viewBox="0 0 28 30">
+        <rect x="1" y="4" width="26" height="17" rx="1.5"/>
+        <path d="M14 21v5M7 26h14"/>
+    </symbol>
+
+    <symbol id="tablet" viewBox="0 0 28 30">
+        <rect x="4" y="1" width="20" height="28" rx="2"/>
+        <path d="M12 26h4"/>
+    </symbol>
+
+    <symbol id="mobile" viewBox="0 0 28 30">
+        <rect x="6" y="1" width="16" height="28" rx="2.5"/>
+        <path d="M12 26h4M11 4h6"/>
+    </symbol>
+
+    <symbol id="external" viewBox="0 0 24 24">
+        <path d="M14 3h7v7m0-7L10 14m9-1v7H4V5h7"/>
+    </symbol>
 </svg>

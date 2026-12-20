@@ -21,6 +21,9 @@ to find the applicable row. Each upper endpoint is included.
 The calculator checks linear dimensions only. It cannot identify angular
 tolerances, radii, chamfer heights, fits or the position of a tolerance zone.
 
+To check a table row, choose the ISO reference in the footer. It opens
+the corresponding table on the **Standards** page.
+
 ## Choose the input mode
 
 **Symmetric** applies the same magnitude in both directions. For
