@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The Source code link in the header now opens GitHub in a new tab.
 - The calculator follows your system theme until you choose light or dark
   mode. Your browser remembers that choice across visits.
 - The calculator now recenters asymmetric measurements before checking
