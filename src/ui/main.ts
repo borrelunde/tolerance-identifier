@@ -65,7 +65,9 @@ setupThemeButton();
 const dimensionLine = elementById("dimension-line");
 const contentWidth = elementById("content-width");
 new ResizeObserver(([entry]) => {
-    contentWidth.textContent = Math.round(entry.contentRect.width) + " px";
+    const widthInPixels = Math.round(entry.contentRect.width);
+    contentWidth.textContent = widthInPixels + " px";
+    dimensionLine.setAttribute("aria-label", `Content width: ${widthInPixels} pixels`);
 }).observe(dimensionLine);
 
 window.addEventListener("hashchange", showCurrentPage);
